@@ -1,0 +1,443 @@
+/*
+  MailBar in italiano.
+
+  A sinistra c'è il testo inglese così com'è scritto nel codice (è la chiave: non va cambiato),
+  a destra la traduzione. I segnaposto (%@ per un testo, %d per un numero) devono restare
+  gli stessi e nello stesso ordine. Il test "localization" controlla che ogni testo del
+  codice abbia qui la sua traduzione.
+*/
+
+/* --- Riepilogo e conferme ---------------------------------------------------------------- */
+"No unread messages" = "Nessun messaggio non letto";
+"1 unread message" = "1 messaggio non letto";
+"%@ unread messages" = "%@ messaggi non letti";
+"1 new" = "1 nuovo";
+"%d new" = "%d nuovi";
+"Archived" = "Archiviato";
+"Moved to Trash" = "Spostato nel Cestino";
+"Reminder set for %@" = "Promemoria impostato per %@";
+"%@ is now a VIP" = "%@ ora è un VIP";
+"%@ is no longer a VIP" = "%@ non è più un VIP";
+"Muted %@. Undo in Settings › People." = "Mittente silenziato: %@. Puoi annullare in Impostazioni › Persone.";
+"Code %@ copied" = "Codice %@ copiato";
+"1 message marked as read" = "1 messaggio segnato come letto";
+"%d messages marked as read" = "%d messaggi segnati come letti";
+"Address copied" = "Indirizzo copiato";
+"Message text copied" = "Testo del messaggio copiato";
+
+/* --- Aggiornamenti ----------------------------------------------------------------------- */
+"Checking…" = "Controllo in corso…";
+"Version %@ is available." = "È disponibile la versione %@.";
+"MailBar is up to date." = "MailBar è aggiornato.";
+"Couldn't check for updates." = "Impossibile controllare gli aggiornamenti.";
+"Check for Updates" = "Cerca aggiornamenti";
+"Download" = "Scarica";
+
+/* --- Menu dell'icona e menu dell'app ------------------------------------------------------ */
+"Open MailBar" = "Apri MailBar";
+"Refresh Now" = "Aggiorna ora";
+"Open Mail" = "Apri Mail";
+"All Inboxes" = "Tutti gli account";
+"Resume Notifications" = "Riattiva le notifiche";
+"Pause Notifications for 1 Hour" = "Sospendi le notifiche per 1 ora";
+"Settings…" = "Impostazioni…";
+"About MailBar" = "Informazioni su MailBar";
+"Quit MailBar" = "Esci da MailBar";
+"Edit" = "Modifica";
+"Undo" = "Annulla";
+"Redo" = "Ripristina";
+"Cut" = "Taglia";
+"Copy" = "Copia";
+"Paste" = "Incolla";
+"Select All" = "Seleziona tutto";
+"Window" = "Finestra";
+"Close" = "Chiudi";
+"Minimize" = "Contrai";
+"MailBar Settings" = "Impostazioni di MailBar";
+"Welcome to MailBar" = "Ti diamo il benvenuto in MailBar";
+
+/* --- Notifiche --------------------------------------------------------------------------- */
+"Mark as Read" = "Segna come letto";
+"Remind Me in 1 Hour" = "Ricordamelo tra 1 ora";
+"Copy Code" = "Copia il codice";
+"Verification code: %@" = "Codice di verifica: %@";
+"Reminder: %@" = "Promemoria: %@";
+
+/* --- Errori di Mail ---------------------------------------------------------------------- */
+"Mail returned an unexpected answer." = "Mail ha dato una risposta inattesa.";
+"No mail accounts are set up in Mail." = "In Mail non è configurato nessun account di posta.";
+"Unknown sender" = "Mittente sconosciuto";
+"(No subject)" = "(Nessun oggetto)";
+"Mail did not answer." = "Mail non ha risposto.";
+"MailBar isn't allowed to control Mail. Allow it in System Settings › Privacy & Security › Automation." = "MailBar non è autorizzato a controllare Mail. Consentilo in Impostazioni di Sistema › Privacy e sicurezza › Automazione.";
+"Mail took too long to answer." = "Mail ha impiegato troppo tempo a rispondere.";
+"Mail isn't open." = "Mail non è aperto.";
+"This message is no longer in the inbox." = "Questo messaggio non è più nella casella di entrata.";
+"That message is no longer among the recent ones in MailBar. You'll find it in Mail." = "Quel messaggio non è più tra i recenti di MailBar. Lo trovi in Mail.";
+"This account has no Archive mailbox that MailBar recognises. Archive the message in Mail instead." = "Questo account non ha una casella Archivio che MailBar riconosce. Archivia il messaggio da Mail.";
+"This account has no inbox." = "Questo account non ha una casella di entrata.";
+
+/* --- Filtri e scelte --------------------------------------------------------------------- */
+"All" = "Tutti";
+"Unread" = "Non letti";
+"VIP" = "VIP";
+"Flagged" = "Contrassegnati";
+"Snoozed" = "Posticipati";
+"New since you last looked" = "I nuovi dall'ultima volta che hai guardato";
+"All unread messages" = "Tutti i messaggi non letti";
+"Nothing, just the icon" = "Niente, solo l'icona";
+"Nothing" = "Niente";
+"VIPs and verification codes" = "VIP e codici di verifica";
+"All new mail" = "Tutta la posta nuova";
+
+/* --- Ricordamelo ------------------------------------------------------------------------- */
+"In 1 Hour" = "Tra 1 ora";
+"In 3 Hours" = "Tra 3 ore";
+"This Evening" = "Stasera";
+"Tomorrow Morning" = "Domani mattina";
+"Next Week" = "La prossima settimana";
+"Yesterday" = "Ieri";
+"today at %@" = "oggi alle %@";
+"tomorrow at %@" = "domani alle %@";
+"%@ at %@" = "%@ alle %@";
+"Remind Me" = "Ricordamelo";
+"Cancel Reminder" = "Annulla il promemoria";
+"Reminder" = "Promemoria";
+"Until %@" = "Fino a %@";
+"Until today at %@" = "Fino alle %@ di oggi";
+"Until tomorrow at %@" = "Fino a domani alle %@";
+
+/* --- Lista ------------------------------------------------------------------------------- */
+"Search recent messages" = "Cerca nei messaggi recenti";
+"Clear" = "Cancella";
+"Reply" = "Rispondi";
+"Reply All" = "Rispondi a tutti";
+"Forward" = "Inoltra";
+"Mark as Unread" = "Segna come non letto";
+"Remove Flag" = "Rimuovi il contrassegno";
+"Flag" = "Contrassegna";
+"Archive" = "Archivia";
+"Move to Trash" = "Sposta nel Cestino";
+"Copy Code %@" = "Copia il codice %@";
+"Remove Sender from VIPs" = "Rimuovi il mittente dai VIP";
+"Add Sender to VIPs" = "Aggiungi il mittente ai VIP";
+"Mute Sender in MailBar" = "Silenzia il mittente in MailBar";
+"Copy Sender's Address" = "Copia l'indirizzo del mittente";
+"Open in Mail" = "Apri in Mail";
+"Zoom In" = "Ingrandisci";
+"Zoom Out" = "Riduci";
+"Actual Size" = "Dimensioni reali";
+"Copy %@" = "Copia %@";
+"Copy the verification code" = "Copia il codice di verifica";
+"New" = "Nuovo";
+"New Message" = "Nuovo messaggio";
+"Refresh" = "Aggiorna";
+"Account" = "Account";
+"Choose which account to show" = "Scegli quale account mostrare";
+"Inbox" = "In arrivo";
+"These are your most recent messages. Older ones are in Mail." = "Questi sono i messaggi più recenti. I più vecchi sono in Mail.";
+"Mark 1 message as read?" = "Segnare 1 messaggio come letto?";
+"Mark %d messages as read?" = "Segnare %d messaggi come letti?";
+"Cancel" = "Annulla";
+"This marks the unread messages in this list as read in Mail." = "I messaggi non letti di questa lista verranno segnati come letti in Mail.";
+"Mark All as Read…" = "Segna tutti come letti…";
+"Settings and more" = "Impostazioni e altro";
+"Updated %@" = "Aggiornato alle %@";
+
+/* --- Stati della lista ------------------------------------------------------------------- */
+"Mail isn't open" = "Mail non è aperto";
+"MailBar shows the messages from the Mail app. Open Mail to see them here." = "MailBar mostra i messaggi dell'app Mail. Apri Mail per vederli qui.";
+"Permission needed" = "Serve il tuo permesso";
+"Allow MailBar to control Mail in System Settings › Privacy & Security › Automation, then try again." = "Consenti a MailBar di controllare Mail in Impostazioni di Sistema › Privacy e sicurezza › Automazione, poi riprova.";
+"Open Privacy Settings" = "Apri le impostazioni della privacy";
+"Try Again" = "Riprova";
+"Couldn't read your mail" = "Impossibile leggere la posta";
+"Loading your mail…" = "Caricamento della posta…";
+"If macOS asks, allow MailBar to control Mail." = "Se macOS lo chiede, consenti a MailBar di controllare Mail.";
+"No results" = "Nessun risultato";
+"Nothing among your recent messages matches “%@”. Search in Mail for older mail." = "Nessuno dei messaggi recenti corrisponde a “%@”. Per la posta più vecchia cerca in Mail.";
+"No messages" = "Nessun messaggio";
+"This inbox is empty." = "Questa casella di entrata è vuota.";
+"Nothing unread among your recent mail." = "Non c'è niente da leggere tra la posta recente.";
+"No VIP messages" = "Nessun messaggio dai VIP";
+"Right-click a message and choose Add Sender to VIPs. Their mail will collect here." = "Fai clic con il tasto destro su un messaggio e scegli Aggiungi il mittente ai VIP. La sua posta si raccoglierà qui.";
+"No flagged messages" = "Nessun messaggio contrassegnato";
+"Messages you flag here or in Mail show up in this list." = "I messaggi che contrassegni qui o in Mail compaiono in questa lista.";
+"Nothing snoozed" = "Nessun messaggio posticipato";
+"Use Remind Me on a message to hide it until a better time." = "Usa Ricordamelo su un messaggio per nasconderlo fino a un momento migliore.";
+
+/* --- Messaggio aperto -------------------------------------------------------------------- */
+"Back to the list (Esc)" = "Torna alla lista (Esc)";
+"Previous Message" = "Messaggio precedente";
+"Next Message" = "Messaggio successivo";
+"Copy Message Text" = "Copia il testo del messaggio";
+"More" = "Altro";
+"To: %@" = "A: %@";
+"Cc: %@" = "Cc: %@";
+"Open in Mail to view or save the attachments" = "Apri in Mail per vedere o salvare gli allegati";
+"Unsubscribe from this mailing list" = "Annulla l'iscrizione a questa mailing list";
+"Opens a message to the list's unsubscribe address" = "Apre un messaggio per l'indirizzo di disiscrizione della lista";
+"Opens %@ in your browser" = "Apre %@ nel browser";
+"%@ and %d more" = "%@ e altri %d";
+"%@ and 1 more" = "%@ e un altro";
+"%@ · open in Mail to view" = "%@ · da aprire in Mail";
+"This message has no text. Open it in Mail to see it." = "Questo messaggio non ha testo. Aprilo in Mail per vederlo.";
+"Hide Earlier Messages" = "Nascondi i messaggi precedenti";
+"Show Earlier Messages" = "Mostra i messaggi precedenti";
+"Message shortened · open in Mail for the rest" = "Messaggio accorciato · apri in Mail per il resto";
+"Couldn't load this message" = "Impossibile caricare questo messaggio";
+
+/* --- Scorciatoia ------------------------------------------------------------------------- */
+"Type a shortcut…" = "Premi i tasti…";
+"Click, then press the keys to use. Esc cancels." = "Fai clic, poi premi i tasti da usare. Esc annulla.";
+
+/* --- Benvenuto --------------------------------------------------------------------------- */
+"Your Mail inbox, one click away in the menu bar." = "La posta di Mail, a un clic nella barra dei menu.";
+"Read and act without opening Mail" = "Leggi e agisci senza aprire Mail";
+"Open a message, reply, archive, flag or trash it from the menu bar." = "Apri un messaggio, rispondi, archivialo, contrassegnalo o cestinalo dalla barra dei menu.";
+"Verification codes in one click" = "Codici di verifica in un clic";
+"When a sign-in code arrives, MailBar finds it and offers to copy it." = "Quando arriva un codice di accesso, MailBar lo trova e ti propone di copiarlo.";
+"Remind me later" = "Ricordamelo più tardi";
+"Hide a message until this evening, tomorrow or next week." = "Nascondi un messaggio fino a stasera, a domani o alla prossima settimana.";
+"VIPs, muted senders and quiet hours" = "VIP, mittenti silenziati e ore di silenzio";
+"Decide whose mail stands out, whose stays out of the way, and when you are not to be disturbed." = "Decidi la posta di chi mettere in evidenza, quella di chi tenere da parte e quando non vuoi disturbi.";
+"Open MailBar at login" = "Apri MailBar al login";
+"Notify me about" = "Avvisami per";
+"Tip: press %@ in any app to open MailBar." = "Suggerimento: premi %@ in qualsiasi app per aprire MailBar.";
+"Start Using MailBar" = "Inizia a usare MailBar";
+"Connected to Mail: 1 account" = "Collegato a Mail: 1 account";
+"Connected to Mail: %d accounts" = "Collegato a Mail: %d account";
+"MailBar needs your permission to read Mail." = "MailBar ha bisogno del tuo permesso per leggere Mail.";
+"Connecting to Mail… If macOS asks, choose Allow." = "Collegamento a Mail… Se macOS lo chiede, scegli Consenti.";
+
+/* --- Impostazioni: schede ---------------------------------------------------------------- */
+"General" = "Generali";
+"Notifications" = "Notifiche";
+"People" = "Persone";
+"About" = "Informazioni";
+
+/* --- Impostazioni: Generali -------------------------------------------------------------- */
+"Startup" = "Avvio";
+"Open Mail in the background when it isn't running" = "Apri Mail in background quando non è in esecuzione";
+"Check for new mail" = "Controlla la posta nuova";
+"Every 30 seconds" = "Ogni 30 secondi";
+"Every minute" = "Ogni minuto";
+"Every 5 minutes" = "Ogni 5 minuti";
+"Every 15 minutes" = "Ogni 15 minuti";
+"Messages per account" = "Messaggi per account";
+"Show a preview of each message" = "Mostra un'anteprima di ogni messaggio";
+"Mark messages as read when I open them here" = "Segna i messaggi come letti quando li apro qui";
+"Menu bar" = "Barra dei menu";
+"Number next to the icon" = "Numero accanto all'icona";
+"Shortcut to open MailBar" = "Scorciatoia per aprire MailBar";
+"On" = "Attiva";
+"This shortcut is used by another app. Choose a different one." = "Questa scorciatoia è usata da un'altra app. Scegline un'altra.";
+
+/* --- Impostazioni: Notifiche ------------------------------------------------------------- */
+"Notifications for MailBar are turned off in System Settings." = "Le notifiche di MailBar sono disattivate in Impostazioni di Sistema.";
+"Open Settings" = "Apri Impostazioni";
+"Play a sound" = "Riproduci un suono";
+"Mail shows its own notifications as well. To avoid seeing each message twice, turn off Mail's in System Settings › Notifications › Mail." = "Anche Mail mostra le sue notifiche. Per non vedere ogni messaggio due volte, disattiva quelle di Mail in Impostazioni di Sistema › Notifiche › Mail.";
+"Quiet hours" = "Ore di silenzio";
+"From" = "Dalle";
+"To" = "Alle";
+"During quiet hours only verification codes come through. Reminders you set always do." = "Durante le ore di silenzio arrivano solo i codici di verifica. I promemoria che imposti arrivano sempre.";
+"Verification codes" = "Codici di verifica";
+"Copy codes to the clipboard as soon as they arrive" = "Copia i codici negli appunti appena arrivano";
+
+/* --- Impostazioni: Persone --------------------------------------------------------------- */
+"VIPs" = "VIP";
+"Mail from these senders gets a star, its own filter, and can be the only mail you are notified about." = "La posta di questi mittenti ha una stella, un filtro tutto suo, e può essere l'unica per cui ricevi una notifica.";
+"Muted" = "Silenziati";
+"Mail from these senders is hidden in MailBar. It stays untouched in Mail." = "La posta di questi mittenti è nascosta in MailBar. In Mail resta com'è.";
+"Remove" = "Rimuovi";
+"Remove %@" = "Rimuovi %@";
+"name@example.com or @example.com" = "nome@example.com oppure @example.com";
+"Address or domain to add" = "Indirizzo o dominio da aggiungere";
+"Add" = "Aggiungi";
+"Enter a full address, or @ and a domain for everyone at that domain." = "Scrivi un indirizzo completo, oppure @ e un dominio per tutti quelli di quel dominio.";
+
+/* --- Impostazioni: Informazioni ---------------------------------------------------------- */
+"Version %@ (%@)" = "Versione %@ (%@)";
+"Privacy" = "Privacy";
+"MailBar reads your mail from the Mail app on this Mac and shows it to you. It has no server and no account, collects no analytics, and sends your mail nowhere. A reply you write here is handed to Mail, and Mail sends it. Sender, subject and a short preview of your most recent messages are kept on this Mac so the list opens instantly." = "MailBar legge la posta dall'app Mail su questo Mac e te la mostra. Non ha server né account, non raccoglie statistiche e non invia la tua posta da nessuna parte. Una risposta scritta qui viene consegnata a Mail, ed è Mail a inviarla. Mittente, oggetto e una breve anteprima dei messaggi più recenti restano su questo Mac, così la lista si apre subito.";
+"Clear Stored Messages and Previews" = "Cancella i messaggi e le anteprime salvati";
+"Help" = "Aiuto";
+"Website" = "Sito web";
+"Contact Support" = "Contatta l'assistenza";
+"Copied" = "Copiato";
+"Copy Diagnostics" = "Copia la diagnostica";
+"Technical details for a support request. No mail content is included." = "Dettagli tecnici per una richiesta di assistenza. Non contiene nulla della tua posta.";
+
+/* --- Leggere un messaggio formattato ------------------------------------------------------- */
+"Show Formatted" = "Mostra formattato";
+"Show as Plain Text" = "Mostra come testo semplice";
+"Message" = "Messaggio";
+"Messages" = "Messaggi";
+"Load Pictures" = "Carica le immagini";
+"In This Message" = "In questo messaggio";
+"Always from %@" = "Sempre da %@";
+"Pictures from the internet are hidden, so the sender can't tell that you opened this." = "Le immagini prese da internet sono nascoste, così il mittente non può sapere che hai aperto il messaggio.";
+"Pictures are hidden: your mail provider doesn't confirm that this message really is from the sender you trust." = "Le immagini sono nascoste: il tuo fornitore di posta non conferma che questo messaggio venga davvero dal mittente di cui ti fidi.";
+"This message couldn't be shown the way it was formatted. This is its text." = "Non è stato possibile mostrare il messaggio con la sua formattazione. Questo è il suo testo.";
+"This link says “%@” but opens %@." = "Il link mostra “%@” ma porta a %@.";
+"This link opens %@. What it shows could not be checked." = "Il link porta a %@. Non è stato possibile controllare cosa mostra.";
+"Open Anyway" = "Apri comunque";
+"Mail marked this message as junk. It is shown as plain text, without pictures." = "Mail ha segnato questo messaggio come indesiderato. È mostrato come testo semplice, senza immagini.";
+"Encrypted. This is the text as Mail decrypted it." = "Crittografato. Questo è il testo così come Mail lo ha decifrato.";
+"Signed. MailBar doesn't check signatures: open the message in Mail to see whether this one is valid." = "Firmato. MailBar non verifica le firme: apri il messaggio in Mail per vedere se questa è valida.";
+"Untitled attachment" = "Allegato senza nome";
+"You replied to this message" = "Hai risposto a questo messaggio";
+
+/* --- Scrivere una risposta ----------------------------------------------------------------- */
+"Write your reply…" = "Scrivi la risposta…";
+"Your reply" = "La tua risposta";
+"Reply to" = "Rispondi a";
+"Send" = "Invia";
+"Send to %d People" = "Invia a %d persone";
+"Send Again" = "Invia di nuovo";
+"Send Again…" = "Invia di nuovo…";
+"Send the reply (⌘↩)" = "Invia la risposta (⌘↩)";
+"Send the reply (⌘↩). You have %d seconds to take it back." = "Invia la risposta (⌘↩). Hai %d secondi per ripensarci.";
+"and 1 more…" = "e un altro…";
+"and %d more…" = "e altri %d…";
+"Include the original message" = "Includi il messaggio originale";
+"Quotes the message you are answering below your text" = "Cita sotto il tuo testo il messaggio a cui rispondi";
+"Show" = "Mostra";
+"Hide" = "Nascondi";
+"Shows what will be quoted below your reply" = "Mostra che cosa verrà citato sotto la tua risposta";
+"The original message, as it is quoted below your reply" = "Il messaggio originale, così come viene citato sotto la tua risposta";
+"Continue in Mail" = "Continua in Mail";
+"Discard Draft" = "Elimina la bozza";
+"Discard" = "Elimina";
+"Continue" = "Continua";
+"Put the reply away" = "Metti via la risposta";
+"Put the reply away; it is kept as a draft (Esc)" = "Metti via la risposta; resta come bozza (Esc)";
+"%@ wrote:" = "%@ ha scritto:";
+"On %@, %@ wrote:" = "Il giorno %@, %@ ha scritto:";
+"This message came from %@, and asks for replies at another address." = "Questo messaggio arriva da %@ e chiede di rispondere a un altro indirizzo.";
+"This message is encrypted. Reply to it in Mail, so that your answer is encrypted too." = "Questo messaggio è crittografato. Rispondi da Mail, così anche la tua risposta sarà crittografata.";
+"There is nothing to send yet." = "Non c'è ancora niente da inviare.";
+"MailBar can't tell who this reply should go to. Use Open in Mail instead." = "MailBar non riesce a capire a chi debba andare questa risposta. Usa “Apri in Mail”.";
+"Mail will send this reply from your account. After Send you have %d seconds to take it back; then it is on its way." = "Mail invierà questa risposta dal tuo account. Dopo “Invia” hai %d secondi per ripensarci; poi parte.";
+"Mail will send this reply from your account, at once. It can't be taken back." = "Mail invierà questa risposta dal tuo account, subito. Non si può annullare.";
+"This reply may already have been sent. Look in Mail's Sent mailbox first. Send it again?" = "Questa risposta potrebbe essere già partita. Controlla prima la casella Inviata di Mail. Inviarla di nuovo?";
+"You started a reply to this message." = "Hai iniziato una risposta a questo messaggio.";
+"Your reply to this message wasn't sent." = "La tua risposta a questo messaggio non è stata inviata.";
+"Your reply to this message may not have been sent." = "La tua risposta a questo messaggio potrebbe non essere stata inviata.";
+"Draft" = "Bozza";
+"Drafts" = "Bozze";
+"Not sent" = "Non inviata";
+"Unconfirmed" = "Non confermata";
+"Sending…" = "Invio…";
+"No drafts" = "Nessuna bozza";
+"A reply you begin here and don't send is kept with its message, and listed here." = "Una risposta iniziata qui e non inviata resta con il suo messaggio ed è elencata qui.";
+"Draft discarded" = "Bozza eliminata";
+"Bring the draft back (⌘Z)" = "Recupera la bozza (⌘Z)";
+
+/* --- Invio, annullamento e che cosa è andato storto ---------------------------------------- */
+"Sending to %@ in %d seconds…" = "Invio a %@ tra %d secondi…";
+"Sending to %@ in 1 second…" = "Invio a %@ tra 1 secondo…";
+"Sending to %d people in %d seconds…" = "Invio a %d persone tra %d secondi…";
+"Sending to %d people in 1 second…" = "Invio a %d persone tra 1 secondo…";
+"Sending your reply…" = "Invio della risposta…";
+"Don't send it and go back to writing (⌘Z)" = "Non inviarla e torna a scrivere (⌘Z)";
+"Put the message back (⌘Z)" = "Rimetti il messaggio al suo posto (⌘Z)";
+"Reply sent" = "Risposta inviata";
+"A reply was not sent" = "Una risposta non è stata inviata";
+"A reply may not have been sent" = "Una risposta potrebbe non essere partita";
+"A reply is waiting in Mail" = "Una risposta è in attesa in Mail";
+"Open MailBar to see what happened. Your text is kept as a draft." = "Apri MailBar per vedere che cosa è successo. Il tuo testo è conservato come bozza.";
+"%d replies were not sent." = "%d risposte non sono state inviate.";
+"%d replies may not have been sent." = "%d risposte potrebbero non essere state inviate.";
+"%d replies were not sent, or may not have been." = "%d risposte non sono partite, o potrebbero non essere partite.";
+"Your reply to %@ wasn't sent." = "La tua risposta a %@ non è stata inviata.";
+"Your reply to %@ may not have been sent." = "La tua risposta a %@ potrebbe non essere stata inviata.";
+"Your reply to %d people wasn't sent." = "La tua risposta a %d persone non è stata inviata.";
+"Your reply to %d people may not have been sent." = "La tua risposta a %d persone potrebbe non essere stata inviata.";
+"Your reply wasn't sent: %@" = "La tua risposta non è stata inviata: %@";
+"Mail reported an error." = "Mail ha segnalato un errore.";
+"Mail couldn't send this reply." = "Mail non è riuscito a inviare questa risposta.";
+"The reply couldn't be handed to Mail." = "Non è stato possibile consegnare la risposta a Mail.";
+"MailBar handed this reply to Mail and never heard back. Look in Mail's Sent mailbox before you send it again." = "MailBar ha consegnato questa risposta a Mail e non ha più avuto notizie. Controlla la casella Inviata di Mail prima di inviarla di nuovo.";
+"Mail was asked to send your reply and never said whether it did. Look in Mail's Sent mailbox before you send it again." = "A Mail è stato chiesto di inviare la tua risposta, ma non ha mai detto se l'ha fatto. Controlla la casella Inviata di Mail prima di inviarla di nuovo.";
+"Mail has not sent your reply: it is probably asking you something about it. The reply is open in Mail. If you send it from there, discard the draft here." = "Mail non ha inviato la tua risposta: probabilmente ti sta chiedendo qualcosa. La risposta è aperta in Mail. Se la invii da lì, elimina la bozza qui.";
+"Mail now shows this message as answered, so your reply most likely went out. If it is in Mail's Sent mailbox, discard this draft." = "Ora Mail indica che a questo messaggio è stato risposto, quindi la tua risposta è quasi certamente partita. Se la trovi nella casella Inviata di Mail, elimina questa bozza.";
+"Mail didn't send your reply. It is open in Mail; your text is kept here as a draft." = "Mail non ha inviato la tua risposta. È aperta in Mail; il tuo testo resta qui come bozza.";
+"Mail no longer has this message where MailBar found it, so your reply wasn't sent. Your text is kept here as a draft." = "In Mail questo messaggio non è più dove MailBar lo aveva trovato, quindi la risposta non è stata inviata. Il tuo testo resta qui come bozza.";
+"Mail no longer has this message where MailBar found it. Your text is kept here as a draft." = "In Mail questo messaggio non è più dove MailBar lo aveva trovato. Il tuo testo resta qui come bozza.";
+"Mail changed the text of your reply, so MailBar didn't send it. Mail's version is open in Mail; your own text is kept here as a draft." = "Mail ha modificato il testo della risposta, quindi MailBar non l'ha inviata. La versione di Mail è aperta in Mail; il tuo testo resta qui come bozza.";
+"Mail's reply had nobody to go to, so it wasn't sent. It is open in Mail; your text is kept here as a draft." = "La risposta preparata da Mail non aveva destinatari, quindi non è stata inviata. È aperta in Mail; il tuo testo resta qui come bozza.";
+"Mail addressed your reply to %@, which is not what MailBar showed, so it wasn't sent. It is open in Mail; your text is kept here as a draft." = "Mail ha indirizzato la risposta a %@, che non è quello che MailBar ti aveva mostrato, quindi non è stata inviata. È aperta in Mail; il tuo testo resta qui come bozza.";
+"Mail would have sent your reply from %@, which is not one of your accounts, so it wasn't sent. It is open in Mail; your text is kept here as a draft." = "Mail avrebbe inviato la risposta da %@, che non è uno dei tuoi account, quindi non è stata inviata. È aperta in Mail; il tuo testo resta qui come bozza.";
+"Mail reported a problem while preparing your reply, so it wasn't sent. Your text is kept here as a draft." = "Mail ha segnalato un problema mentre preparava la risposta, quindi non è stata inviata. Il tuo testo resta qui come bozza.";
+"Mail stopped answering before your reply was sent. Your text is kept here as a draft." = "Mail ha smesso di rispondere prima che la risposta venisse inviata. Il tuo testo resta qui come bozza.";
+"Mail opened the reply, but MailBar couldn't put your text into it. It is still here as a draft." = "Mail ha aperto la risposta, ma MailBar non è riuscito a inserirvi il tuo testo. È ancora qui come bozza.";
+"Mail couldn't open the reply. Your text is kept here as a draft." = "Mail non è riuscito ad aprire la risposta. Il tuo testo resta qui come bozza.";
+"Your Mac went to sleep before this reply was sent, so it wasn't sent." = "Il Mac è andato in stop prima che questa risposta partisse, quindi non è stata inviata.";
+"MailBar was closed before this reply was sent, so it wasn't sent." = "MailBar è stato chiuso prima che questa risposta partisse, quindi non è stata inviata.";
+"This reply is already on its way." = "Questa risposta è già in partenza.";
+"MailBar couldn't read enough of this message to tell whether it is encrypted. Reply to it in Mail." = "MailBar non è riuscito a leggere abbastanza di questo messaggio per capire se è crittografato. Rispondi da Mail.";
+"MailBar couldn't save this reply on your Mac, so it wasn't sent. Check that the disk isn't full, then send it again." = "MailBar non è riuscito a salvare questa risposta sul Mac, quindi non è stata inviata. Controlla che il disco non sia pieno, poi inviala di nuovo.";
+"MailBar can't save what you write right now: the disk may be full. Until it can, your text is lost if MailBar quits." = "In questo momento MailBar non riesce a salvare quello che scrivi: il disco potrebbe essere pieno. Finché non ci riesce, il testo va perso se MailBar si chiude.";
+"MailBar couldn't check which of your addresses Mail would send your reply from, so it wasn't sent. It is open in Mail; your text is kept here as a draft." = "MailBar non ha potuto verificare da quale dei tuoi indirizzi Mail avrebbe inviato la risposta, quindi non è stata inviata. È aperta in Mail; il tuo testo resta qui come bozza.";
+"Mail has your reply as it was when you chose Continue in Mail. What you wrote after that is only here, in this draft." = "Mail ha la tua risposta com'era quando hai scelto Continua in Mail. Quello che hai scritto dopo è soltanto qui, in questa bozza.";
+"MailBar couldn't read this message in full itself, so a reply written here doesn't quote it." = "MailBar non è riuscito a leggere da sé questo messaggio per intero, quindi una risposta scritta qui non lo cita.";
+"Send or discard your reply to this message first." = "Prima invia o elimina la tua risposta a questo messaggio.";
+"The message was not archived, because your reply to it has not been sent." = "Il messaggio non è stato archiviato, perché la tua risposta non è stata inviata.";
+"The message was not moved to the Trash, because your reply to it has not been sent." = "Il messaggio non è stato spostato nel Cestino, perché la tua risposta non è stata inviata.";
+"Your reply to %@ has not been sent yet." = "La tua risposta a %@ non è ancora stata inviata.";
+"Your reply to %d people has not been sent yet." = "La tua risposta a %d persone non è ancora stata inviata.";
+"MailBar was still waiting, so that you could take it back. As a draft it stays under its message, to be sent later." = "MailBar stava ancora aspettando, per darti il tempo di ripensarci. Come bozza resta sotto il suo messaggio, da inviare più tardi.";
+"Send Now" = "Invia ora";
+"Keep as Draft" = "Conserva come bozza";
+"Don't Quit" = "Non uscire";
+
+/* --- Gesti del trackpad -------------------------------------------------------------------- */
+"Pull to refresh" = "Tira per aggiornare";
+"Release to refresh" = "Rilascia per aggiornare";
+"Checking for new mail…" = "Controllo della nuova posta…";
+"Trackpad" = "Trackpad";
+"Swipe a message to the right" = "Scorri un messaggio verso destra";
+"Swipe a message to the left" = "Scorri un messaggio verso sinistra";
+"Mark as Read or Unread" = "Segna come letto o non letto";
+"Flag or Remove Flag" = "Contrassegna o togli il contrassegno";
+"Pull the list down to check for new mail. In a message, swipe right to go back to the list, and pinch or press ⌘+ and ⌘− to zoom." = "Tira la lista verso il basso per controllare la nuova posta. In un messaggio, scorri verso destra per tornare alla lista; per ingrandire o ridurre, pizzica o premi ⌘+ e ⌘−.";
+
+/* --- Impostazioni: lettura e risposta ------------------------------------------------------ */
+"Reading" = "Lettura";
+"Show messages" = "Mostra i messaggi";
+"As the sender formatted them" = "Come li ha formattati il mittente";
+"As plain text" = "Come testo semplice";
+"Load pictures from the internet" = "Carica le immagini da internet";
+"When this is off, a message shows only the pictures it carries. Loading the others tells the sender that you opened the message, when, and roughly where you are." = "Quando è disattivato, un messaggio mostra solo le immagini che porta con sé. Caricare le altre dice al mittente che hai aperto il messaggio, quando, e più o meno dove ti trovi.";
+"1 sender always loads pictures" = "1 mittente carica sempre le immagini";
+"%d senders always load pictures" = "%d mittenti caricano sempre le immagini";
+"Forget Them" = "Dimenticali";
+"Size of the MailBar window" = "Dimensione della finestra di MailBar";
+"Compact" = "Compatta";
+"Medium" = "Media";
+"Large" = "Grande";
+"Replying" = "Risposta";
+"After Send, wait" = "Dopo “Invia”, aspetta";
+"Don't wait" = "Non aspettare";
+"5 seconds" = "5 secondi";
+"10 seconds" = "10 secondi";
+"30 seconds" = "30 secondi";
+"While MailBar waits, Undo takes the reply back. Mail sends it from the account that received the message." = "Mentre MailBar aspetta, “Annulla” ritira la risposta. Mail la invia dall'account che ha ricevuto il messaggio.";
+"Include the original message in replies" = "Includi il messaggio originale nelle risposte";
+"Replies are sent as plain text. A few mail programs show them indented, or with “>” before each line. For formatting or attachments, use Continue in Mail." = "Le risposte partono in testo semplice. Alcuni programmi di posta le mostrano rientrate, o con “>” davanti a ogni riga. Per la formattazione o gli allegati usa “Continua in Mail”.";
+"A reply you begin in MailBar and don't send is kept on this Mac as well, until you send or discard it." = "Anche una risposta iniziata in MailBar e non inviata resta su questo Mac, finché non la invii o la elimini.";
+"Delete Drafts…" = "Elimina le bozze…";
+"Delete %d Drafts…" = "Elimina %d bozze…";
+"Delete Drafts" = "Elimina le bozze";
+"MailBar couldn't read some of the drafts it had saved. They are kept in a file on this Mac; Delete Drafts removes that file too." = "MailBar non è riuscito a leggere alcune delle bozze che aveva salvato. Sono conservate in un file su questo Mac; Elimina le bozze rimuove anche quel file.";
+"Show in Finder" = "Mostra nel Finder";
+"Delete every reply you began and didn't send?" = "Eliminare tutte le risposte iniziate e non inviate?";
+"This can't be undone." = "L'operazione non può essere annullata.";
+"This can't be undone. The file with the drafts MailBar couldn't read is deleted too." = "L'operazione non può essere annullata. Viene eliminato anche il file con le bozze che MailBar non è riuscito a leggere.";
+"%@ An earlier attempt to send it may have gone out, though: look in Mail's Sent mailbox before you send it again." = "%@ Un tentativo precedente potrebbe però essere partito: controlla la casella Inviata di Mail prima di inviarla di nuovo.";
+"MailBar can't save your reply drafts." = "MailBar non riesce a salvare le bozze delle risposte.";
+"What you wrote since the last save would be lost. The disk may be full: free some space and quit again, or quit anyway." = "Quello che hai scritto dopo l'ultimo salvataggio andrebbe perso. Il disco potrebbe essere pieno: libera spazio ed esci di nuovo, oppure esci comunque.";
+"Quit Anyway" = "Esci comunque";
+"You began a reply to another copy of this message. It is in Drafts: send or discard it first." = "Hai iniziato una risposta a un'altra copia di questo messaggio. È in Bozze: inviala o eliminala prima.";

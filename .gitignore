@@ -1,0 +1,5 @@
+.build/
+.swiftpm/
+dist/
+MailBar.app/
+.DS_Store

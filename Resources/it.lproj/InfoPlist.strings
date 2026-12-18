@@ -1,0 +1,2 @@
+/* La domanda che macOS mostra la prima volta che MailBar chiede qualcosa a Mail. */
+"NSAppleEventsUsageDescription" = "MailBar legge da Mail i messaggi recenti della casella di entrata per mostrarli nella barra dei menu, e agisce su di essi quando lo chiedi tu (segna come letto, contrassegna, archivia, sposta nel Cestino, rispondi).";
