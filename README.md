@@ -11,6 +11,7 @@ without opening Mail. Free, with no trial and no license key.
 - **Languages:** English and Italian. More languages are coming in future updates (see
   *Languages*).
 - **License:** [MIT](LICENSE), free and open source
+- **Website:** <https://daniel63194.github.io/MailBar/> · [Privacy Policy](https://daniel63194.github.io/MailBar/privacy.html) · [Terms of Service](https://daniel63194.github.io/MailBar/terms.html)
 
 MailBar does not connect to your mail servers: it asks Mail for your messages, so Mail has to
 be running (there is an option to open it in the background for you). That is why it works
@@ -365,6 +366,7 @@ your mail. Instead of `list`: `detail`, `search`, `snoozed`, `empty`, `permissio
 | `Resources` | Icon and translations (`en.lproj`, `it.lproj`) |
 | `Tests` | The automated tests |
 | `Tools` | Icon generator, promotional picture, interface test, read-only check on real mail, live send test |
+| `docs` | The website (GitHub Pages): home page, Privacy Policy, Terms of Service |
 | `Screenshots` | Screenshots of the app in English, with fake mail; `00-menu-bar*.jpg` are the promotional pictures |
 | `Config/product.conf` | Version, identifier, links, signing: everything that changes when you release a version |
 

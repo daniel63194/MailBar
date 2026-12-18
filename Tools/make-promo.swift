@@ -4,6 +4,7 @@
 //   MAILBAR_SNAPSHOT=list.png MAILBAR_SNAPSHOT_STATE=list MAILBAR_SNAPSHOT_DARK=0 MAILBAR_SNAPSHOT_SCALE=2 \
 //     MailBar.app/Contents/MacOS/MailBar -AppleLanguages '(en)'
 // usage: swift Tools/make-promo.swift <popover.png> <out.png> <dark 0|1> Resources/AppIcon.icns
+// With - instead of the icon: no icon and no headline (docs/assets/menu-bar-plain*.jpg, cropped).
 import AppKit
 
 let args = CommandLine.arguments
@@ -123,13 +124,14 @@ shape.stroke()
 
 // Headline on the left.
 let iconPath = args.count > 4 ? args[4] : ""
-if let icon = NSImage(contentsOfFile: iconPath) {
-    icon.draw(in: NSRect(x: 70, y: 470, width: 112, height: 112))
-}
+// Without an icon (pass "-"), no headline either: the picture for the website, whose page
+// already shows them.
+let icon = NSImage(contentsOfFile: iconPath)
+icon?.draw(in: NSRect(x: 70, y: 470, width: 112, height: 112))
 func line(_ string: String, y: CGFloat, size: CGFloat, weight: NSFont.Weight, alpha: CGFloat) {
     let s = NSAttributedString(string: string, attributes: [.font: NSFont.systemFont(ofSize: size, weight: weight),
                                                             .foregroundColor: NSColor.white.withAlphaComponent(alpha)])
-    s.draw(at: NSPoint(x: 78, y: y))
+    if icon != nil { s.draw(at: NSPoint(x: 78, y: y)) }
 }
 line("MailBar", y: 388, size: 64, weight: .bold, alpha: 1)
 line("Your Mail inbox,", y: 340, size: 28, weight: .semibold, alpha: 0.95)

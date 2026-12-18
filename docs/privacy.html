@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · MailBar</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="">MailBar</a>
+      <nav><a href="./">Home</a><a href="terms.html">Terms</a><a href="https://github.com/daniel63194/MailBar">GitHub</a></nav>
+    </header>
+  </div>
+
+  <main class="doc">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 18 December 2026</p>
+
+    <p>This policy explains what MailBar, the macOS app, and this website do with information
+    about you. The short version: <strong>MailBar has no servers, no accounts and no analytics.
+    Your mail never reaches the developer.</strong></p>
+
+    <h2>Who is responsible</h2>
+    <p>MailBar is developed by Daniel Eremeev, an independent developer based in San Marino.
+    Contact: <a href="mailto:eremeev.daniel69@icloud.com">eremeev.daniel69@icloud.com</a>.</p>
+
+    <h2>What the developer collects</h2>
+    <p>Nothing, through the app. MailBar contains no analytics, no advertising, no crash
+    reporting and no third-party code that sends data anywhere. The developer never receives
+    your messages, contacts, account details or usage data.</p>
+    <p>If you write to the developer by email or on GitHub, the developer receives what you
+    choose to send, together with your email address or GitHub username. This is used only to
+    answer you and is kept only as long as needed for that.</p>
+
+    <h2>What MailBar handles on your Mac</h2>
+    <p>MailBar reads your recent messages by asking the Apple Mail app on your Mac, with the
+    permission you grant in macOS. Everything it keeps stays on your Mac:</p>
+    <ul>
+      <li>In <code>~/Library/Application Support/io.github.daniel63194.mailbar/</code>: sender,
+      subject and state of recent messages (<code>messages.json</code>), their previews
+      (<code>previews.json</code>) and replies you started but haven't sent
+      (<code>drafts.json</code>). These files are readable only by your macOS user account.</li>
+      <li>In the app's preferences: your settings, VIPs, muted senders and reminders.</li>
+      <li>In <code>~/Library/Caches/io.github.daniel63194.mailbar/</code>: the rules that keep
+      formatted messages isolated. They contain nothing from your mail.</li>
+      <li>In the macOS system log: counts and timings only, never senders, subjects or message
+      text.</li>
+    </ul>
+    <p>You can erase saved messages and previews in <em>Settings › About › Clear Stored
+    Messages and Previews</em>, and drafts with <em>Delete Drafts…</em> next to it. To remove
+    everything, quit MailBar, delete the app and the folders above, and the file
+    <code>~/Library/Preferences/io.github.daniel63194.mailbar.plist</code>. If you used version
+    1.3.0 or earlier, the same items may also exist under the earlier name
+    <code>local.mailbar.app</code>.</p>
+
+    <h2>Sending replies</h2>
+    <p>Replies you write in MailBar are handed to Apple Mail, which sends them through your own
+    mail provider, from the account that received the original message. On the way, the text
+    passes through a private temporary folder on your Mac that is deleted right after.</p>
+
+    <h2>Network connections</h2>
+    <p>MailBar connects to the internet only in these cases:</p>
+    <ul>
+      <li><strong>Update check, only when you press <em>Check for Updates</em>.</strong>
+      MailBar downloads a small file describing the latest version from GitHub. GitHub
+      receives the usual information of any web request, such as your IP address, and handles
+      it under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub
+      Privacy Statement</a>. Nothing about you or your mail is sent.</li>
+      <li><strong>Remote images in a message, only if you allow them</strong> (for one message,
+      for a sender, or for everyone). They are downloaded from the servers the sender chose,
+      which can see your IP address and that you opened the message. MailBar downloads only
+      images, only over https, without cookies.</li>
+      <li><strong>Links you click</strong> open in your web browser. An unsubscribe link opens
+      in your browser or as a new message in Mail, only when you click it.</li>
+    </ul>
+
+    <h2>Diagnostics</h2>
+    <p><em>Settings › About › Copy Diagnostics</em> copies the app version, its state and the
+    timings of the last refresh to your clipboard, with nothing from your mail. Nothing is
+    sent: you decide whether to share it, for example in a bug report.</p>
+
+    <h2>This website</h2>
+    <p>This website is hosted on GitHub Pages and downloads are served by GitHub Releases.
+    GitHub may log technical information such as your IP address, as described in its privacy
+    statement. The website itself uses no cookies, no analytics and no tracking scripts.</p>
+
+    <h2>Children</h2>
+    <p>MailBar is not directed at children and the developer does not knowingly collect any
+    information from them.</p>
+
+    <h2>Your rights</h2>
+    <p>Depending on where you live, for example under San Marino's data protection law (Law
+    no. 171/2018) or the EU General Data Protection Regulation, you may have the right to access, correct or delete personal data held about
+    you. Since the developer collects nothing through the app, the only such data would be
+    messages you sent to the developer: write to
+    <a href="mailto:eremeev.daniel69@icloud.com">eremeev.daniel69@icloud.com</a> and they will be handled promptly.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be published on this page with a new date.
+    Earlier versions remain visible in the project's history on
+    <a href="https://github.com/daniel63194/MailBar">GitHub</a>.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div>© 2026 Daniel Eremeev · MailBar is not affiliated with Apple Inc.</div>
+      <div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="https://github.com/daniel63194/MailBar">GitHub</a></div>
+    </div>
+  </footer>
+</body>
+</html>
