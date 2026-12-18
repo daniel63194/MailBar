@@ -6,6 +6,15 @@
   future updates. Want yours? Open an issue, or contribute a translation (see *Adding a
   language* in the README).
 
+## Unreleased
+
+- **New license.** MailBar is © 2026 Daniel Eremeev and stays free, with its source code on
+  GitHub, under the MIT License with two conditions: it may not be sold (Commons Clause), and
+  it may not be presented as someone else's work or shared in modified form under the MailBar
+  name. Versions up to 1.3.1 remain available under the plain MIT License.
+- README for people who use MailBar; building and contributing moved to `CONTRIBUTING.md`,
+  publishing notes to `RELEASING.md`.
+
 ## 1.3.1
 
 Ready to be shared: a permanent identity, update notices and an open-source license.

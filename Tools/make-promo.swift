@@ -136,7 +136,7 @@ func line(_ string: String, y: CGFloat, size: CGFloat, weight: NSFont.Weight, al
 line("MailBar", y: 388, size: 64, weight: .bold, alpha: 1)
 line("Your Mail inbox,", y: 340, size: 28, weight: .semibold, alpha: 0.95)
 line("one click away in the menu bar.", y: 304, size: 28, weight: .semibold, alpha: 0.95)
-line("Free · Open source · macOS 14+", y: 252, size: 19, weight: .medium, alpha: 0.85)
+line("Free · Source on GitHub · macOS 14+", y: 252, size: 19, weight: .medium, alpha: 0.85)
 
 NSGraphicsContext.restoreGraphicsState()
 try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: outPath))

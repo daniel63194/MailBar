@@ -1,7 +1,7 @@
 # MailBar
 
 Your macOS Mail inbox, one click away in the menu bar: read, reply, archive and delete
-without opening Mail. Free, with no trial and no license key.
+without opening Mail. Free, with its source code on GitHub.
 
 <p align="center"><img src="Screenshots/00-menu-bar.jpg" alt="MailBar open from the menu bar, showing the message list"></p>
 
@@ -10,7 +10,7 @@ without opening Mail. Free, with no trial and no license key.
 - **Processors:** Apple silicon and Intel (universal build)
 - **Languages:** English and Italian. More languages are coming in future updates (see
   *Languages*).
-- **License:** [MIT](LICENSE), free and open source
+- **License:** free to use and modify, not for sale ([details](#license))
 - **Website:** <https://daniel63194.github.io/MailBar/> · [Privacy Policy](https://daniel63194.github.io/MailBar/privacy.html) · [Terms of Service](https://daniel63194.github.io/MailBar/terms.html)
 
 MailBar does not connect to your mail servers: it asks Mail for your messages, so Mail has to
@@ -35,8 +35,7 @@ signed with an Apple Developer ID, so macOS won't open it the first time: go to 
 Settings › Privacy & Security*, scroll to the bottom, choose **Open Anyway** and confirm. You
 only need to do this once.
 
-**Or build it:** with Xcode installed, `./build.sh` creates `MailBar.app` in the project
-folder (see *For developers*).
+Prefer to build it yourself? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 On first launch macOS asks for permission to control Mail: choose **Allow**. If you denied it
 by mistake, turn it back on in *System Settings › Privacy & Security › Automation › MailBar*.
@@ -44,8 +43,8 @@ by mistake, turn it back on in *System Settings › Privacy & Security › Autom
 **Coming from 1.3.0 or earlier?** Quit the old MailBar and replace it with the new one. Your
 settings, VIPs, muted senders, reminders and unsent replies come along by themselves on the
 first launch; macOS asks once more for permission to control Mail and to show
-notifications. MailBar tells you when a
-new version is out (*Settings › About › Check for Updates*).
+notifications. From 1.3.1 on, MailBar tells you when a new version is out (*Settings › About
+› Check for Updates*).
 
 - **Click** the icon: opens the message list.
 - **Right-click** (or Control-click): menu with accounts, refresh, pause notifications,
@@ -197,77 +196,30 @@ scrolls again without you having to lift your fingers.
 
 MailBar is available in **English** and **Italian**, and follows the language you chose in
 macOS. **More languages are coming in future updates.** If you'd like MailBar in your
-language, open an issue to ask for it, or contribute a translation (see *Adding a language*
-under *For developers*).
+language, [open an issue](https://github.com/daniel63194/MailBar/issues) to ask for it, or
+[contribute a translation](CONTRIBUTING.md#adding-a-language).
 
 ## Privacy
 
-MailBar has no servers and no accounts, and collects no statistics. The only internet
-connection it can make is the update check, only when you press **Check for Updates** and only
-if an update address has been configured (see *Updates*).
+- **No servers, no account, no analytics.** MailBar talks to the Mail app on your Mac. Your
+  mail never reaches the developer.
+- **Internet only when you ask.** The update check runs only when you press **Check for
+  Updates** (it downloads a small file from GitHub), and remote images in a message load only
+  if you allow them.
+- **Everything stays on your Mac.** Recent messages, previews and unsent replies are saved in
+  `~/Library/Application Support/io.github.daniel63194.mailbar/`, readable only by your user
+  account. Erase them any time in *Settings › About*.
+- **Formatted messages are isolated.** No script from a message runs, nothing loads without
+  your consent, and links open in your browser only when you click them.
+- **Deceptive links are flagged.** When a link's text shows one site but the link opens
+  another, MailBar tells you before opening it. Hover over a link to see where it really goes.
+- **You quote what you saw.** When you reply to a formatted message, text hidden from view
+  (tiny, invisible, off the page) is left out of the quote, and you can check the quote with
+  **Show** before sending.
+- **Trusted senders are verified.** Images from a sender you trust load by themselves only
+  when your mail provider confirms the message really comes from that sender.
 
-On your Mac it saves, in `~/Library/Application Support/<app identifier>/`:
-
-- `messages.json`: sender, subject and state of recent messages, so the list opens instantly;
-- `previews.json`: the previews of those messages;
-- `drafts.json`: replies you started and haven't sent yet (and possibly
-  `drafts-unreadable-….json`: copies of a drafts file MailBar couldn't read, kept aside so
-  nothing is lost; Settings tells you about them).
-
-`~/Library/Caches/<app identifier>/MessageView` holds the compiled blocking rules of the
-formatted-message view: they contain nothing from your mail.
-
-Files containing mail are readable only by your user. Messages and previews are erased from
-*Settings › About › Clear Stored Messages and Previews*, drafts (unreadable copies included)
-from *Delete Drafts…* next to it. Preferences, VIPs and reminders live in the app's
-preferences.
-
-**Formatted messages.** The content of an HTML message is written by strangers, so MailBar
-shows it in an isolated view: no script from the message runs, no internet connection starts
-without your consent, links open in the browser only when you click them. With remote images
-on, only images are downloaded, only over https, without cookies and without saying which
-message they're for. Before showing the first message the view checks on itself that these
-protections are really active: if they aren't, it shows nothing and the message is read as
-plain text. Messages Mail considers junk are always shown as plain text.
-
-**Links and quotes.** When you hover over a link, MailBar shows where it really goes. If a
-link's text names one site and the link opens another (even when the address sits among other
-words, in the text that stands in for an image that wasn't loaded, in words the message's
-style sheet draws as quotation marks, counters or list bullets, when it's broken up by spaces
-or drawn letter by letter, appears on screen in a different order from the one it's written
-in, or uses dots and letters that look like others), MailBar tells you before opening it and
-asks for confirmation; it does the same when it can't read what the link shows, for example
-when the writing direction is forcibly reversed. A link that shows no words of its own (a
-colour swatch, a banner) is read from the words a reader sees drawn over it, if any: text,
-list markers, form fields, the text standing in for an image, drop shadows, reflections. Words
-attached to an address without a space, as written in Chinese, Japanese, Korean and Thai, and
-Hebrew prefixes with a hyphen («ב-») are not taken as part of the site. A file name
-(IMG_1234.HEIC, budget.numbers) does not count as a site. The check can't read an address shown
-as an image, nor words that another part of the message draws over a link that already has
-words of its own, or next to it.
-When you reply to a formatted message, the quote contains what you could read on screen: text
-hidden in the most common ways (zero or near-zero size, the same colour as the background even
-through a filter or a gradient, transparent even if its shadow falls far away, clipped,
-masked, beyond the edge of the box that holds it, moved off the page) is left out. There is no
-way to recognise them all (a box painted over the words, for example, is not detected): before
-sending you can read the quote with **Show**, next to «Include the original message».
-
-**Trusted senders.** Automatic image loading for a trusted sender applies only if your mail
-provider confirms that the message really comes from that sender. MailBar doesn't believe what
-the message says about itself: it only reads the verdict your provider writes at the top of
-the message when it receives it (DMARC; where the provider only reports signatures, a valid
-DKIM signature from the sender's domain), and trusts it only if it sits where it usually does
-for that account (it learns this from the messages you open: it needs at least eight). On real
-mail this has been tested with iCloud, which writes the verdict over several lines, and with a
-provider that reports only signatures; with others (Gmail, Outlook, Yahoo…) the mechanism is
-the same, but it should be tested on your accounts (see *Before distributing builds*). When
-the confirmation is missing, images load with one click. It's a help, not a guarantee: a
-provider that writes no verdict at all on some messages, and doesn't remove one written by the
-sender, can't be told apart from the sender.
-
-**Replies.** The text of a reply reaches Mail through a private temporary folder that is
-deleted right after. Only counts and timings go into the logs. The notification about a reply
-that didn't go out names nobody and doesn't include the text.
+All the details are in the [Privacy Policy](https://daniel63194.github.io/MailBar/privacy.html).
 
 ## Known limits
 
@@ -285,194 +237,6 @@ that didn't go out names nobody and doesn't include the text.
 - Archive works if the account has a recognisable Archive mailbox (Archive, Archivio, Gmail's
   «All Mail»…); otherwise MailBar tells you.
 
----
-
-## For developers
-
-You need Xcode (or the Command Line Tools) and nothing else: no external dependencies.
-
-```bash
-./build.sh
-```
-
-Builds `MailBar.app` for this Mac. `UNIVERSAL=1 ./build.sh` builds it for Apple silicon and
-Intel together.
-
-```bash
-./test.sh
-```
-
-Runs the automated tests: reading Mail's data, parsing messages (MIME), the HTML view and its
-protections, replies and drafts, gestures, verification codes, reminders, complete
-translations, script rules. They use only fake mail and never talk to Mail: in tests the
-connection to Mail is sealed.
-
-```bash
-Tools/ui-test.sh
-```
-
-Exercises the real interface: the app opens with fake mail, clicks, presses keys, writes and
-«sends» a reply (which goes nowhere), opens a formatted message in the real view, pulls the
-list (also changing its mind halfway), swipes a row and goes back to the list from a message
-with simulated trackpad gestures, and reports almost fifty checks. For about half a minute a
-second MailBar icon and its windows appear. The report and a picture of every screen stay in
-`.build/ui-test/`. Run it with the screen on and without using the Mac while it runs: with the
-screen locked macOS doesn't complete animations and scrolling and doesn't deliver button
-shortcuts, and the checks that wait for them are skipped (and reported); if meanwhile another
-app takes the keyboard or a click closes the panel, the key and gesture checks fail. While the
-test runs the Mac keeps the screen on; if the screen gets locked halfway, or someone uses the
-Mac, the report says so.
-
-```bash
-Tools/read-check.sh run --messages 40
-```
-
-A **read-only** check on real mail: it asks Mail for the latest messages of every account,
-reads them with the same code as the app and prints **only numbers**: how many it read, how
-many have HTML, images or attachments, how long it takes, how many senders the provider
-confirms. It never prints senders, subjects or text, and never sends, moves, marks or opens
-anything. It is not part of the app.
-
-```bash
-Tools/live-reply-test.sh accounts
-```
-
-A **live** test of sending, on real mail: not part of the app and never runs by itself.
-`accounts` only lists Mail's accounts (numbers only). With
-`run --account N --yes-send-two-emails-to-myself` it sends a test message from the chosen
-account to itself, replies to it through MailBar's own sending path and reports how the reply
-arrived (recipients, subject, quote, accents: the structure, not the content). **It sends two
-real emails**, so run it only when you decide to. With `--marker mbtest-…` (the marker is in
-the report) it replies to the test message of an earlier run and sends only the reply.
-
-```bash
-open -n MailBar.app --args -MailBarDemo list
-```
-
-Demo mode: the whole app with fake mail, handy for screenshots and videos without showing
-your mail. Instead of `list`: `detail`, `search`, `snoozed`, `empty`, `permission`,
-`notrunning`, `onboarding`, `html`, `compose`, `confirm`, `sending`, `notsent`, `drafts`,
-`undo`, `pull`, `swipe`, `settings-general`, `settings-messages`, `settings-notifications`,
-`settings-people`, `settings-about`.
-
-### Project layout
-
-| Folder | Contents |
-|---|---|
-| `Sources/App` | Launch, menu bar icon, app model, replies and undo, gestures, notifications, shortcut, demo data, self-test |
-| `Sources/Core` | Talking to Mail, parsing messages (MIME, HTML), message store, drafts, previews, reminders, VIPs, preferences, update check |
-| `Sources/UI` | The screens (SwiftUI) |
-| `Scripts` | The AppleScript files MailBar uses to talk to Mail |
-| `Resources` | Icon and translations (`en.lproj`, `it.lproj`) |
-| `Tests` | The automated tests |
-| `Tools` | Icon generator, promotional picture, interface test, read-only check on real mail, live send test |
-| `docs` | The website (GitHub Pages): home page, Privacy Policy, Terms of Service |
-| `Screenshots` | Screenshots of the app in English, with fake mail; `00-menu-bar*.jpg` are the promotional pictures |
-| `Config/product.conf` | Version, identifier, links, signing: everything that changes when you release a version |
-
-Five rules the code follows and that are worth not breaking (the tests check them):
-
-1. Scripts stay **text files** run by `osascript`. Compiled ones (`.scpt`) are rewritten by
-   the system on every run and break the app's signature.
-2. Mail is never asked for messages «by position» or with `whose` filters: on large mailboxes
-   they freeze Mail for minutes. Messages are requested by identifier.
-3. The sending script (`Scripts/reply.applescript`) follows a precise order, explained in its
-   opening comment: it records every step in a log before doing it, checks recipients and
-   sender inside Mail before sending, and considers a reply sent only when Mail removes it
-   from the outgoing messages or marks the original message as «replied».
-   It never closes, deletes or hides anything in Mail.
-4. Tests, self-test and demo mode touch neither Mail (the connection is sealed) nor the real
-   settings: they keep them in memory (`MemoryDefaults`), so they leave no files in the
-   Preferences folder of whoever runs them.
-5. In scripts no variable is named after an AppleScript or Mail term (`kind`, `junk`,
-   `source`, `sender`…): such a script compiles without errors and fails only when it really
-   runs.
-
-**Adding a language:** copy `Resources/it.lproj` (for example to `de.lproj`), translate the
-right-hand side of every line and add the language to `CFBundleLocalizations` in
-`Info.plist`. `./test.sh` checks that no string is missing.
-
-To see what the app is doing (only counts and timings go into the logs, never senders,
-subjects or message text):
-
-```bash
-log show --last 10m --predicate 'subsystem == "io.github.daniel63194.mailbar"' --style compact
-```
-
----
-
-## Releasing a new version
-
-1. Raise `VERSION` and `BUILD` in `Config/product.conf` and add the changes to
-   `CHANGELOG.md`.
-2. `./package.sh` creates `dist/MailBar-<version>.dmg`, `dist/MailBar-<version>.zip` and
-   `dist/update.json`.
-3. Create a release on GitHub with those three files, for example:
-
-   ```bash
-   gh release create v1.3.2 dist/MailBar-1.3.2.dmg dist/MailBar-1.3.2.zip dist/update.json --title "MailBar 1.3.2" --notes-file notes.md
-   ```
-
-   Always attach `update.json`: it is how copies already installed learn about the new version.
-
-### Before distributing builds
-
-1. **Test reading and sending on your accounts.** Reading can be checked safely with
-   `Tools/read-check.sh` (see *For developers*), which only reads and reports numbers: run it
-   on every kind of account you want to call supported (iCloud, Gmail, Exchange…) and check
-   that all messages are read and how many senders the provider confirms. For sending,
-   `Tools/live-reply-test.sh` sends two test emails to yourself and reports how the reply
-   arrived. On 18 December 2026 it passed on a real account: reply sent through MailBar's
-   path, confirmed in about 2 seconds, arrived with the right sender, recipient, «Re:»,
-   thread and accents, and with the text marked as a quotation by Mail (see *Replying from
-   MailBar*). Other kinds of account are still to be tested.
-2. **Keep the identifier.** `BUNDLE_ID` in `Config/product.conf` is
-   `io.github.daniel63194.mailbar` since 1.3.1: macOS ties the Mail permission and the
-   settings to that name, so it must never change again. If you fork MailBar to distribute
-   your own version, give it a name of your own (`io.github.yourname.mailbar`).
-3. **Signing and notarization (optional).** Without them, whoever downloads the DMG has to
-   unblock it once (see *Getting started*) and macOS asks for the Mail permission again with
-   every version. To avoid that you need the Apple Developer Program (paid, yearly) with a
-   *Developer ID Application* certificate: put its name in `SIGN_IDENTITY`, create the
-   notarization profile once and put it in `NOTARY_PROFILE`:
-
-   ```bash
-   xcrun notarytool store-credentials mailbar-notary --apple-id YOUR_APPLE_ID --team-id YOUR_TEAM_ID
-   ```
-
-   From then on `./package.sh` produces a signed and notarized DMG that opens on any Mac
-   without warnings.
-4. **Website and support.** `WEBSITE_URL` points to this repository, so the app shows a
-   «Website» button. If you like, put a support address in `SUPPORT_EMAIL` to show «Contact
-   Support» as well; left empty, it stays hidden.
-5. **The name.** Another Mac app called «MailBar», with the same idea, exists or has existed
-   (the public news about it dates from 2014–2015). For a free project it matters less; if you
-   want a name of your own, replace «MailBar» in the texts, in `Info.plist`, in the build
-   scripts and in the translations.
-
-**Mac App Store.** It isn't the easiest route for this app: the Store requires the sandbox,
-and inside the sandbox reading Mail's messages needs an exception Apple rarely grants, besides
-rewriting the way MailBar talks to Mail. The project is designed for direct distribution, with
-a DMG.
-
-### Updates
-
-MailBar doesn't update itself: it tells you a new version exists and takes you to the
-download. Since 1.3.1 it uses GitHub releases, set up in `Config/product.conf`:
-
-```bash
-UPDATE_FEED_URL="https://github.com/daniel63194/MailBar/releases/latest/download/update.json"
-DOWNLOAD_URL="https://github.com/daniel63194/MailBar/releases/latest"
-```
-
-`./package.sh` writes `dist/update.json` from these: attach it to every release, together with
-the DMG. The `releases/latest/download/…` address always leads to the file of the latest
-release, so every copy from 1.3.1 on finds new versions by itself, in *Settings › About ›
-Check for Updates*. Version 1.3.0 doesn't know this address: its users have to download 1.3.1
-by hand once.
-
----
-
 ## Troubleshooting
 
 - **«MailBar needs your permission to read Mail».** *System Settings › Privacy & Security › Automation*,
@@ -482,9 +246,9 @@ by hand once.
   tccutil reset AppleEvents io.github.daniel63194.mailbar
   ```
 
-- **The permission is asked again after every build.** This happens with builds not signed
-  with a Developer ID: to macOS every build is a different app. With real signing the
-  permission sticks.
+- **macOS asks for the Mail permission again after an update.** MailBar isn't signed with an
+  Apple Developer ID yet, so macOS treats each new version as a new app. Choose **Allow**
+  again.
 - **The shortcut doesn't work.** Another app already uses it: MailBar says so in *Settings ›
   General*; pick a different one.
 - **Notifications arrive twice.** Mail sends them too: turn its own off in *System Settings ›
@@ -493,7 +257,23 @@ by hand once.
   attach the diagnostics (*Settings › About › Copy Diagnostics*): version, state and timings of
   the last refresh, nothing from your mail.
 
+## Contributing
+
+Bug reports, ideas and translations are welcome: open an
+[issue](https://github.com/daniel63194/MailBar/issues). To build MailBar from source or
+change its code, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
-MailBar is released under the [MIT License](LICENSE): you can use, copy, modify and
-redistribute it freely, as long as the license notice stays with it.
+MailBar is © 2026 Daniel Eremeev. It is free, and its source code is public, under the
+[MIT License with two conditions](LICENSE):
+
+- **You can** use it anywhere, at home or at work, read and change the code, and share
+  unmodified copies for free.
+- **You can't sell it**, or charge for a product or service built mainly on it (Commons
+  Clause).
+- **You can't present it as your own.** The copyright notice must stay, and a modified
+  version you share needs a different name and icon and must say it is based on MailBar by
+  Daniel Eremeev, with a link to this repository.
+
+Versions up to 1.3.1 were released under the plain MIT License and remain available under it.
