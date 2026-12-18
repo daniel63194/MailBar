@@ -16,7 +16,7 @@
 	<key>CFBundleExecutable</key>
 	<string>MailBar</string>
 	<key>CFBundleIdentifier</key>
-	<string>local.mailbar.app</string>
+	<string>io.github.daniel63194.mailbar</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>

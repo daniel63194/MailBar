@@ -3,13 +3,14 @@
 Your macOS Mail inbox, one click away in the menu bar: read, reply, archive and delete
 without opening Mail. Free, with no trial and no license key.
 
-<p align="center"><img src="Screenshots/01-list.png" width="440" alt="The MailBar message list"></p>
+<p align="center"><img src="Screenshots/00-menu-bar.jpg" alt="MailBar open from the menu bar, showing the message list"></p>
 
-- **Version:** 1.3.0
+- **Version:** 1.3.1
 - **Requires:** macOS 14 or later, Apple's Mail app with at least one account
 - **Processors:** Apple silicon and Intel (universal build)
 - **Languages:** English and Italian. More languages are coming in future updates (see
   *Languages*).
+- **License:** [MIT](LICENSE), free and open source
 
 MailBar does not connect to your mail servers: it asks Mail for your messages, so Mail has to
 be running (there is an option to open it in the background for you). That is why it works
@@ -19,7 +20,7 @@ with any account already set up in Mail, with no passwords to enter.
 <tr>
 <td><img src="Screenshots/02-formatted-message.png" width="260" alt="A formatted message"></td>
 <td><img src="Screenshots/03-reply.png" width="260" alt="Replying inside MailBar"></td>
-<td><img src="Screenshots/08-dark-mode.png" width="260" alt="Dark mode"></td>
+<td><img src="Screenshots/06-swipe-actions.png" width="260" alt="Swiping a row to archive it"></td>
 </tr>
 </table>
 
@@ -28,7 +29,7 @@ with any account already set up in Mail, with no passwords to enter.
 ## Getting started
 
 **Download it:** from the [Releases](https://github.com/daniel63194/MailBar/releases/latest)
-page get `MailBar-1.3.0.dmg`, open it and drag MailBar to Applications. This build is not
+page get `MailBar-1.3.1.dmg`, open it and drag MailBar to Applications. This build is not
 signed with an Apple Developer ID, so macOS won't open it the first time: go to *System
 Settings › Privacy & Security*, scroll to the bottom, choose **Open Anyway** and confirm. You
 only need to do this once.
@@ -38,6 +39,12 @@ folder (see *For developers*).
 
 On first launch macOS asks for permission to control Mail: choose **Allow**. If you denied it
 by mistake, turn it back on in *System Settings › Privacy & Security › Automation › MailBar*.
+
+**Coming from 1.3.0 or earlier?** Quit the old MailBar and replace it with the new one. Your
+settings, VIPs, muted senders, reminders and unsent replies come along by themselves on the
+first launch; macOS asks once more for permission to control Mail and to show
+notifications. MailBar tells you when a
+new version is out (*Settings › About › Check for Updates*).
 
 - **Click** the icon: opens the message list.
 - **Right-click** (or Control-click): menu with accounts, refresh, pause notifications,
@@ -357,8 +364,8 @@ your mail. Instead of `list`: `detail`, `search`, `snoozed`, `empty`, `permissio
 | `Scripts` | The AppleScript files MailBar uses to talk to Mail |
 | `Resources` | Icon and translations (`en.lproj`, `it.lproj`) |
 | `Tests` | The automated tests |
-| `Tools` | Icon generator, interface test, read-only check on real mail, live send test |
-| `Screenshots` | Screenshots of the app in English, with fake mail |
+| `Tools` | Icon generator, promotional picture, interface test, read-only check on real mail, live send test |
+| `Screenshots` | Screenshots of the app in English, with fake mail; `00-menu-bar*.jpg` are the promotional pictures |
 | `Config/product.conf` | Version, identifier, links, signing: everything that changes when you release a version |
 
 Five rules the code follows and that are worth not breaking (the tests check them):
@@ -387,7 +394,7 @@ To see what the app is doing (only counts and timings go into the logs, never se
 subjects or message text):
 
 ```bash
-log show --last 10m --predicate 'subsystem == "local.mailbar.app"' --style compact
+log show --last 10m --predicate 'subsystem == "io.github.daniel63194.mailbar"' --style compact
 ```
 
 ---
@@ -396,13 +403,15 @@ log show --last 10m --predicate 'subsystem == "local.mailbar.app"' --style compa
 
 1. Raise `VERSION` and `BUILD` in `Config/product.conf` and add the changes to
    `CHANGELOG.md`.
-2. `./package.sh` creates `dist/MailBar-<version>.dmg` and `dist/MailBar-<version>.zip`
-   (and `dist/update.json`, if an update address is configured).
-3. Create a release on GitHub with those files, for example:
+2. `./package.sh` creates `dist/MailBar-<version>.dmg`, `dist/MailBar-<version>.zip` and
+   `dist/update.json`.
+3. Create a release on GitHub with those three files, for example:
 
    ```bash
-   gh release create v1.3.1 dist/MailBar-1.3.1.dmg dist/MailBar-1.3.1.zip --title "MailBar 1.3.1" --notes-file notes.md
+   gh release create v1.3.2 dist/MailBar-1.3.2.dmg dist/MailBar-1.3.2.zip dist/update.json --title "MailBar 1.3.2" --notes-file notes.md
    ```
+
+   Always attach `update.json`: it is how copies already installed learn about the new version.
 
 ### Before distributing builds
 
@@ -415,9 +424,10 @@ log show --last 10m --predicate 'subsystem == "local.mailbar.app"' --style compa
    path, confirmed in about 2 seconds, arrived with the right sender, recipient, «Re:»,
    thread and accents, and with the text marked as a quotation by Mail (see *Replying from
    MailBar*). Other kinds of account are still to be tested.
-2. **Choose the identifier** in `Config/product.conf` (`BUNDLE_ID`), with a name of your own,
-   for example `io.github.yourname.mailbar`. Do it once and before distributing: macOS ties
-   the Mail permission and the settings to that name.
+2. **Keep the identifier.** `BUNDLE_ID` in `Config/product.conf` is
+   `io.github.daniel63194.mailbar` since 1.3.1: macOS ties the Mail permission and the
+   settings to that name, so it must never change again. If you fork MailBar to distribute
+   your own version, give it a name of your own (`io.github.yourname.mailbar`).
 3. **Signing and notarization (optional).** Without them, whoever downloads the DMG has to
    unblock it once (see *Getting started*) and macOS asks for the Mail permission again with
    every version. To avoid that you need the Apple Developer Program (paid, yearly) with a
@@ -430,9 +440,9 @@ log show --last 10m --predicate 'subsystem == "local.mailbar.app"' --style compa
 
    From then on `./package.sh` produces a signed and notarized DMG that opens on any Mac
    without warnings.
-4. **Website and support.** Put the repository address in `WEBSITE_URL` and, if you like, a
-   support address in `SUPPORT_EMAIL`: the app shows «Website» and «Contact Support» buttons.
-   Left empty, they stay hidden.
+4. **Website and support.** `WEBSITE_URL` points to this repository, so the app shows a
+   «Website» button. If you like, put a support address in `SUPPORT_EMAIL` to show «Contact
+   Support» as well; left empty, it stays hidden.
 5. **The name.** Another Mac app called «MailBar», with the same idea, exists or has existed
    (the public news about it dates from 2014–2015). For a free project it matters less; if you
    want a name of your own, replace «MailBar» in the texts, in `Info.plist`, in the build
@@ -446,21 +456,18 @@ a DMG.
 ### Updates
 
 MailBar doesn't update itself: it tells you a new version exists and takes you to the
-download. With GitHub releases:
+download. Since 1.3.1 it uses GitHub releases, set up in `Config/product.conf`:
 
-1. In `Config/product.conf`:
+```bash
+UPDATE_FEED_URL="https://github.com/daniel63194/MailBar/releases/latest/download/update.json"
+DOWNLOAD_URL="https://github.com/daniel63194/MailBar/releases/latest"
+```
 
-   ```bash
-   UPDATE_FEED_URL="https://github.com/daniel63194/MailBar/releases/latest/download/update.json"
-   DOWNLOAD_URL="https://github.com/daniel63194/MailBar/releases/latest"
-   ```
-
-2. `./package.sh` then also writes `dist/update.json`: attach it to every release, together
-   with the DMG.
-
-The `releases/latest/download/…` address always leads to the file of the latest release:
-copies built with that address find new versions by themselves, in *Settings › About › Check
-for Updates*. Copies built earlier don't know it.
+`./package.sh` writes `dist/update.json` from these: attach it to every release, together with
+the DMG. The `releases/latest/download/…` address always leads to the file of the latest
+release, so every copy from 1.3.1 on finds new versions by itself, in *Settings › About ›
+Check for Updates*. Version 1.3.0 doesn't know this address: its users have to download 1.3.1
+by hand once.
 
 ---
 
@@ -470,7 +477,7 @@ for Updates*. Copies built earlier don't know it.
   turn on Mail under MailBar. To have the question asked again from scratch:
 
   ```bash
-  tccutil reset AppleEvents local.mailbar.app
+  tccutil reset AppleEvents io.github.daniel63194.mailbar
   ```
 
 - **The permission is asked again after every build.** This happens with builds not signed
@@ -483,3 +490,8 @@ for Updates*. Copies built earlier don't know it.
 - **To report a problem:** open an [issue](https://github.com/daniel63194/MailBar/issues) and
   attach the diagnostics (*Settings › About › Copy Diagnostics*): version, state and timings of
   the last refresh, nothing from your mail.
+
+## License
+
+MailBar is released under the [MIT License](LICENSE): you can use, copy, modify and
+redistribute it freely, as long as the license notice stays with it.

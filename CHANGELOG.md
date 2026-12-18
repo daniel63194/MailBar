@@ -6,6 +6,23 @@
   future updates. Want yours? Open an issue, or contribute a translation (see *Adding a
   language* in the README).
 
+## 1.3.1
+
+Ready to be shared: a permanent identity, update notices and an open-source license.
+
+- **Update notices.** MailBar now checks this repository's GitHub releases: *Settings › About
+  › Check for Updates* tells you when a new version is out and takes you to the download.
+  (1.3.0 couldn't, so from 1.3.0 this update has to be downloaded by hand once.)
+- **Permanent identifier** `io.github.daniel63194.mailbar`, replacing the provisional
+  `local.mailbar.app`. On the first launch your settings, VIPs, muted senders, reminders,
+  saved messages and unsent replies are copied over from the earlier version, once; the old
+  copies are left untouched. macOS asks once more for permission to control Mail and to
+  show notifications.
+- **Open source under the MIT License.**
+- The «Website» button in *Settings › About* opens the GitHub repository.
+- A promotional picture of MailBar open from the menu bar, in light and dark
+  (`Screenshots/00-menu-bar*.jpg`, drawn by `Tools/make-promo.swift`).
+
 ## 1.3.0
 
 MailBar is free: no more trial and no more license keys.

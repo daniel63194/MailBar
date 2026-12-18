@@ -79,7 +79,7 @@ enum Italian {
 enum Product {
     static let name = "MailBar"
 
-    static var bundleID: String { Bundle.main.bundleIdentifier ?? "local.mailbar.app" }
+    static var bundleID: String { Bundle.main.bundleIdentifier ?? "io.github.daniel63194.mailbar" }
     static var version: String { info("CFBundleShortVersionString") ?? "0" }
     static var build: String { info("CFBundleVersion") ?? "0" }
     static var copyright: String { info("NSHumanReadableCopyright") ?? "" }

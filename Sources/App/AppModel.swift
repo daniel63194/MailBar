@@ -79,6 +79,10 @@ final class AppModel {
     init() {
         isSample = false
         let defaults = UserDefaults.standard
+        // Before anything reads the settings or the saved files: bring over those of the
+        // provisional identifier of earlier versions (copies only, once).
+        IdentityMigration.run(defaults: defaults, currentID: Product.bundleID,
+                              supportBase: Product.supportDirectory.deletingLastPathComponent())
         let support = Product.supportDirectory
         prefs = Preferences(defaults: defaults)
         people = PeopleStore(defaults: defaults)
