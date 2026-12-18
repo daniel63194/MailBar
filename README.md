@@ -1,386 +1,390 @@
 # MailBar
 
-La posta dell'app Mail di macOS, a un clic nella barra dei menu: leggi, rispondi, archivia e
-cestina senza aprire Mail. Gratuita, senza periodo di prova né chiavi da inserire.
+Your macOS Mail inbox, one click away in the menu bar: read, reply, archive and delete
+without opening Mail. Free, with no trial and no license key.
 
-<p align="center"><img src="Screenshots/01-lista.png" width="440" alt="La lista dei messaggi di MailBar"></p>
+<p align="center"><img src="Screenshots/01-list.png" width="440" alt="The MailBar message list"></p>
 
-- **Versione:** 1.3.0
-- **Richiede:** macOS 14 o successivo, l'app Mail di Apple con almeno un account
-- **Processori:** Apple silicon e Intel (build universale)
-- **Lingue:** italiano e inglese
+- **Version:** 1.3.0
+- **Requires:** macOS 14 or later, Apple's Mail app with at least one account
+- **Processors:** Apple silicon and Intel (universal build)
+- **Languages:** English and Italian. More languages are coming in future updates (see
+  *Languages*).
 
-MailBar non si collega ai server di posta: chiede i messaggi a Mail, che deve essere aperto
-(c'è un'opzione per aprirlo da solo in background). Per questo funziona con qualsiasi account
-già configurato in Mail, senza password da inserire.
+MailBar does not connect to your mail servers: it asks Mail for your messages, so Mail has to
+be running (there is an option to open it in the background for you). That is why it works
+with any account already set up in Mail, with no passwords to enter.
+
+<table>
+<tr>
+<td><img src="Screenshots/02-formatted-message.png" width="260" alt="A formatted message"></td>
+<td><img src="Screenshots/03-reply.png" width="260" alt="Replying inside MailBar"></td>
+<td><img src="Screenshots/08-dark-mode.png" width="260" alt="Dark mode"></td>
+</tr>
+</table>
 
 ---
 
-## Per iniziare
+## Getting started
 
-**Scaricala:** dalla pagina *Releases* del repository prendi `MailBar-1.3.0.dmg`, aprilo e
-trascina MailBar in Applicazioni. Questa build non è firmata con un Developer ID di Apple,
-quindi la prima volta macOS non la apre: vai in *Impostazioni di Sistema › Privacy e
-sicurezza*, in fondo alla pagina scegli **Apri comunque** e conferma. Basta una volta.
+**Download it:** from the [Releases](https://github.com/daniel63194/MailBar/releases/latest)
+page get `MailBar-1.3.0.dmg`, open it and drag MailBar to Applications. This build is not
+signed with an Apple Developer ID, so macOS won't open it the first time: go to *System
+Settings › Privacy & Security*, scroll to the bottom, choose **Open Anyway** and confirm. You
+only need to do this once.
 
-**Oppure compilala:** con Xcode installato, `./build.sh` crea `MailBar.app` nella cartella del
-progetto (vedi *Per chi sviluppa*).
+**Or build it:** with Xcode installed, `./build.sh` creates `MailBar.app` in the project
+folder (see *For developers*).
 
-Al primo avvio macOS chiede il permesso di controllare Mail: scegli **Consenti**. Se l'hai
-negato per sbaglio, si riattiva in *Impostazioni di Sistema › Privacy e sicurezza ›
-Automazione › MailBar*.
+On first launch macOS asks for permission to control Mail: choose **Allow**. If you denied it
+by mistake, turn it back on in *System Settings › Privacy & Security › Automation › MailBar*.
 
-- **Clic** sull'icona: apre la lista dei messaggi.
-- **Clic destro** (o ctrl-clic): menu con account, aggiornamento, pausa delle notifiche,
-  impostazioni, esci.
-- **⌃⌥M** da qualsiasi app: apre MailBar (la scorciatoia si cambia in Impostazioni › Generali).
+- **Click** the icon: opens the message list.
+- **Right-click** (or Control-click): menu with accounts, refresh, pause notifications,
+  settings, quit.
+- **⌃⌥M** from any app: opens MailBar (change the shortcut in Settings › General).
 
-## Cosa fa
+## What it does
 
-**Lista**
+**The list**
 
-- I messaggi più recenti di ogni account (20 per account; si può cambiare), con mittente,
-  oggetto, anteprima e ora.
-- **Tutti gli account** oppure uno solo, dal titolo in alto o dal menu del clic destro.
-- Filtri: Tutti, Non letti, VIP, Contrassegnati, Posticipati e, quando ce ne sono, Bozze.
-- **Tira la lista verso il basso** per controllare la nuova posta; **scorri una riga** di lato
-  per archiviarla o segnarla come letta (vedi *Gesti del trackpad*).
-- Ricerca tra i messaggi recenti (mittente, oggetto, anteprima).
-- Azioni rapide passando il mouse su una riga, e menu completo con il clic destro.
-- **Segna tutti come letti**, con conferma.
+- The most recent messages of every account (20 per account, adjustable), with sender,
+  subject, preview and time.
+- **All Inboxes** or a single account, from the title at the top or the right-click menu.
+- Filters: All, Unread, VIP, Flagged, Snoozed and, when there are any, Drafts.
+- **Pull the list down** to check for new mail; **swipe a row** sideways to archive it or mark
+  it as read (see *Trackpad gestures*).
+- Search across recent messages (sender, subject, preview).
+- Quick actions when you hover over a row, and a full menu on right-click.
+- **Mark All as Read**, with confirmation.
 
-**Messaggio**
+**The message**
 
-- Si legge dentro MailBar **così come l'ha impaginato il mittente** (HTML, con le immagini
-  che il messaggio porta con sé), oppure come testo semplice: si sceglie in Impostazioni ›
-  Messaggi e, per il singolo messaggio, dal menu ⋯.
-- Le immagini prese da internet restano **nascoste** finché non lo decidi tu: caricarle dice
-  al mittente che hai aperto il messaggio. Si possono caricare per un messaggio, sempre per un
-  mittente, o sempre per tutti.
-- Un link che mostra un indirizzo ma ne apre un altro viene segnalato prima di aprirlo.
-- **Rispondi** e **Rispondi a tutti** si scrivono dentro MailBar, sotto il messaggio (vedi
-  *Rispondere da MailBar*). Inoltra e Nuovo messaggio aprono la finestra di Mail.
-- Link cliccabili, messaggi citati richiudibili, elenco degli allegati, pulsante per annullare
-  l'iscrizione alle mailing list.
-- Archivia, Sposta nel Cestino (con **Annulla** per qualche secondo), letto/non letto,
-  contrassegno, Apri in Mail.
+- Read it inside MailBar **the way the sender laid it out** (HTML, with the images the message
+  carries), or as plain text: choose in Settings › Messages and, for a single message, from
+  the ⋯ menu.
+- Images fetched from the internet stay **hidden** until you decide: loading them tells the
+  sender you opened the message. Load them for one message, always for a sender, or always
+  for everyone.
+- A link that shows one address but opens another is flagged before it opens.
+- **Reply** and **Reply All** are written inside MailBar, below the message (see *Replying
+  from MailBar*). Forward and New Message open Mail's window.
+- Clickable links, collapsible quoted text, a list of attachments, a button to unsubscribe
+  from mailing lists.
+- Archive, Move to Trash (with **Undo** for a few seconds), read/unread, flag, Open in Mail.
 
-**Le funzioni che la distinguono**
+**What sets it apart**
 
-- **Codici di verifica.** Quando arriva un codice di accesso MailBar lo riconosce: lo copi con
-  un clic dalla lista, dal messaggio o dalla notifica; se vuoi, finisce negli appunti appena
-  arriva.
-- **Ricordamelo.** Nascondi un messaggio fino a tra 1 ora, tra 3 ore, stasera (18:00), domani
-  mattina (9:00) o lunedì prossimo (9:00). Alla scadenza torna in cima alla lista con una
-  notifica. In Mail non cambia nulla.
-- **VIP e mittenti silenziati.** Per indirizzo (`nome@esempio.it`) o per dominio
-  (`@esempio.it`). I VIP hanno una stella e un filtro; i silenziati spariscono da MailBar ma
-  restano in Mail.
-- **Notifiche su misura.** Niente, solo VIP e codici, oppure tutta la posta nuova; ore di
-  silenzio (di notte passano solo i codici); pausa di un'ora dal menu; azioni direttamente
-  nella notifica (Segna come letto, Ricordamelo tra 1 ora, Copia il codice).
-- **Numero accanto all'icona** a scelta: i nuovi dall'ultima volta che hai guardato, tutti i
-  non letti, oppure niente.
+- **Verification codes.** When a sign-in code arrives MailBar recognises it: copy it with one
+  click from the list, the message or the notification; if you like, it goes to the clipboard
+  as soon as it arrives.
+- **Remind Me.** Hide a message for 1 hour, 3 hours, until this evening (18:00), tomorrow
+  morning (9:00) or next Monday (9:00). When the time comes it returns to the top of the list
+  with a notification. Nothing changes in Mail.
+- **VIPs and muted senders.** By address (`name@example.com`) or by domain (`@example.com`).
+  VIPs get a star and a filter; muted senders disappear from MailBar but stay in Mail.
+- **Notifications your way.** Nothing, only VIPs and codes, or all new mail; quiet hours (at
+  night only codes get through); a one-hour pause from the menu; actions right in the
+  notification (Mark as Read, Remind Me in 1 Hour, Copy Code).
+- **Badge next to the icon**, your choice: new since you last looked, all unread, or nothing.
 
-## Rispondere da MailBar
+## Replying from MailBar
 
-Premi **R** (o **A** per rispondere a tutti) su un messaggio aperto: sotto il messaggio compare
-lo spazio per scrivere, con i destinatari in chiaro. **⌘↩** invia.
+Press **R** (or **A** to reply to all) in an open message: a reply area appears below the
+message, with the recipients spelled out. **⌘↩** sends.
 
-- **Chi invia è Mail**, dall'account che ha ricevuto il messaggio: MailBar gli consegna il
-  testo e controlla che Mail lo abbia preso. La risposta finisce nella casella Inviata di Mail
-  come tutte le altre.
-- **Annulla dopo l'invio.** Dopo «Invia» MailBar aspetta 5 secondi (0, 10 o 30 a scelta) prima
-  di consegnare la risposta: in quel tempo **Annulla** o ⌘Z la riportano in scrittura. Se in
-  Mail hai attivato il suo «Annulla invio», quel ritardo si aggiunge. Se intanto archivi o
-  cestini il messaggio a cui hai risposto, il tempo per annullare resta tutto tuo: il
-  messaggio sparisce dalla lista, ma Mail lo sposta solo dopo che la risposta è partita; se
-  annulli l'invio, il messaggio torna al suo posto.
-- **Niente parte per sbaglio.** La prima volta in assoluto MailBar chiede conferma. Se esci
-  mentre una risposta aspetta, MailBar chiede che cosa farne (inviarla subito, tenerla come
-  bozza o non uscire; Esc vuol dire «Non uscire») e finché non rispondi non invia nulla. Se il
-  Mac va in stop, se chiudi la sessione o spegni, o se MailBar si interrompe mentre una
-  risposta aspetta, la risposta **non parte**: resta come bozza segnata «Non inviata» e
-  MailBar te lo dice, anche alla riapertura successiva. Lo stesso se il disco è pieno e
-  MailBar non riesce a prendere nota della risposta: non la invia.
-- **Le bozze.** Quello che scrivi resta salvato sul Mac finché non è stato inviato o eliminato.
-  Un messaggio con una risposta in sospeso ha l'etichetta «Bozza» («Non inviata» se l'invio
-  non è riuscito, «Non confermata» se Mail non ha detto se l'ha inviata), e il filtro Bozze
-  le raccoglie tutte. Un messaggio con una risposta non inviata non può essere
-  archiviato o cestinato per errore. Una risposta eliminata si può riprendere per qualche
-  secondo con **Annulla**. Una bozza appartiene al messaggio sotto cui l'hai scritta e a
-  nessun altro: se nella posta c'è un secondo messaggio con lo stesso identificativo (la
-  stessa mail arrivata su due account, o un messaggio che ne imita un altro), la bozza non
-  compare sotto quello e non può partire verso il suo mittente.
-- **Tre esiti, mai confusi.** Inviata; «Non inviata», di sicuro, con il motivo; oppure «Non
-  confermata», quando Mail non ha detto se l'ha inviata: in quel caso MailBar ti chiede di
-  guardare nella casella Inviata prima di riprovare, e per inviare di nuovo chiede conferma. Quel segno resta finché la
-  risposta non parte di sicuro o non la elimini: anche se nel frattempo ne riscrivi il testo
-  da capo, e anche se un secondo tentativo fallisce (quello non dice nulla del primo).
-- **Continua in Mail** (menu ⋯) apre la stessa risposta nella finestra di Mail con il testo
-  già inserito, per aggiungere allegati, formattazione o un altro mittente.
-- Ai messaggi **crittografati** si risponde da Mail, perché la risposta resti crittografata.
-  A un messaggio troppo grande perché MailBar lo legga per intero (oltre 4 MB), o che
-  MailBar non è riuscito a leggere da sé, si può rispondere, ma senza citarlo: MailBar non
-  cita ciò che non ha potuto controllare.
+- **Mail does the sending**, from the account that received the message: MailBar hands it the
+  text and checks that Mail took it. The reply ends up in Mail's Sent mailbox like any other.
+- **Undo Send.** After «Send» MailBar waits 5 seconds (0, 10 or 30, your choice) before
+  handing the reply over: during that time **Undo** or ⌘Z brings it back to the editor. If
+  you turned on Mail's own «Undo Send», that delay adds up. If you archive or delete the
+  message you replied to in the meantime, your undo time is untouched: the message leaves
+  the list, but Mail only moves it after the reply has gone; if you undo the send, the message
+  comes back.
+- **Nothing goes out by accident.** The very first time, MailBar asks for confirmation. If you
+  quit while a reply is waiting, MailBar asks what to do with it (send it now, keep it as a
+  draft or don't quit; Esc means «Don't Quit») and sends nothing until you answer. If the Mac
+  goes to sleep, you log out or shut down, or MailBar stops while a reply is waiting, the
+  reply **is not sent**: it stays as a draft marked «Not sent» and MailBar tells you, even on
+  the next launch. The same happens if the disk is full and MailBar cannot record the reply:
+  it does not send it.
+- **Drafts.** What you write stays saved on the Mac until it is sent or deleted. A message with
+  a pending reply is labelled «Draft» («Not sent» if sending failed, «Unconfirmed» if Mail
+  didn't say whether it sent it), and the Drafts filter collects them all. A message with an
+  unsent reply can't be archived or deleted by mistake. A deleted reply can be brought back
+  for a few seconds with **Undo**. A draft belongs to the message you wrote it under and no
+  other: if your mail holds a second message with the same identifier (the same email
+  delivered to two accounts, or a message imitating another), the draft does not show under
+  it and can't be sent to its sender.
+- **Three outcomes, never mixed up.** Sent; «Not sent», for certain, with the reason; or
+  «Unconfirmed», when Mail didn't say whether it sent it: then MailBar asks you to check the
+  Sent mailbox before trying again, and asks for confirmation before sending again. That mark
+  stays until the reply has certainly gone or you delete it: even if you rewrite its text from
+  scratch, and even if a second attempt fails (that says nothing about the first).
+- **Continue in Mail** (⋯ menu) opens the same reply in Mail's window with the text already
+  in place, to add attachments, formatting or a different sender.
+- **Encrypted** messages are answered from Mail, so the reply stays encrypted. A message too
+  large for MailBar to read in full (over 4 MB), or that MailBar couldn't read by itself, can
+  be answered but not quoted: MailBar never quotes what it couldn't check.
 
-Limiti di questo modo di inviare, da conoscere:
+Limits of this way of sending, worth knowing:
 
-- La risposta è in **testo semplice**, senza allegati.
-- Mail tratta come *citazione* il testo che riceve da un'altra app. Quasi tutti i programmi di
-  posta mostrano la risposta normalmente; alcuni la mostrano rientrata, o con «>» davanti a
-  ogni riga nella versione solo testo. È un comportamento di Mail (noto ad Apple dal 2022) che
-  MailBar non può cambiare. Se per un messaggio conta l'aspetto, usa **Continua in Mail**.
-- La firma predefinita di Mail, se c'è, finisce in fondo al messaggio, dopo il testo citato.
+- The reply is **plain text**, with no attachments.
+- Mail treats text it receives from another app as a *quotation*. Almost every mail program
+  shows the reply normally; some show it indented, or with «>» in front of each line in the
+  plain-text version. This is Mail's behaviour (known to Apple since 2022) and MailBar can't
+  change it. If the look matters for a message, use **Continue in Mail**.
+- Mail's default signature, if you have one, ends up at the bottom, after the quoted text.
 
-## Gesti del trackpad
+## Trackpad gestures
 
-| Gesto | Effetto |
+| Gesture | Effect |
 |---|---|
-| Tirare la lista verso il basso | Controlla la nuova posta |
-| Scorrere una riga verso destra | Segna come letto / non letto |
-| Scorrere una riga verso sinistra | Archivia (con Annulla) |
-| Scorrere verso destra in un messaggio | Torna alla lista |
-| Pizzicare in un messaggio | Ingrandisce o riduce (anche ⌘+ / ⌘−, o dal menu ⋯) |
+| Pull the list down | Checks for new mail |
+| Swipe a row right | Mark as read / unread |
+| Swipe a row left | Archive (with Undo) |
+| Swipe right in a message | Back to the list |
+| Pinch in a message | Zoom in or out (also ⌘+ / ⌘−, or from the ⋯ menu) |
 
-Le due azioni sulle righe si scelgono in *Impostazioni › Messaggi › Trackpad* (letto, contrassegno,
-archivia, cestino, oppure niente). Ogni gesto ha il suo equivalente da tastiera e da menu.
-Lo scorrimento per tornare alla lista segue l'impostazione di sistema «Scorri tra le pagine».
-In un messaggio formattato che hai ingrandito, che è troppo largo per stare nella finestra o
-che contiene una parte che scorre di lato per conto suo (una tabella larga), lo scorrimento
-laterale sposta la pagina: alla lista si torna con Esc o con il pulsante «In arrivo».
-Se quella parte si allarga dopo, quando arrivano le immagini o la finestra si restringe,
-MailBar se ne accorge. Se tiri la lista per aggiornare e poi cambi idea e torni su, la lista
-riprende a scorrere senza che tu debba sollevare le dita.
+Choose the two row actions in *Settings › Messages › Trackpad* (read, flag, archive, trash, or
+nothing). Every gesture has a keyboard and menu equivalent. Swiping back to the list follows
+the system setting «Swipe between pages». In a formatted message that you zoomed in, that is
+too wide for the window, or that contains a part that scrolls sideways on its own (a wide
+table), a sideways swipe moves the page: go back to the list with Esc or the «Inbox» button.
+If that part becomes wider later, when images arrive or the window gets narrower, MailBar
+notices. If you pull the list to refresh and then change your mind and push back up, the list
+scrolls again without you having to lift your fingers.
 
-## Scorciatoie da tastiera
+## Keyboard shortcuts
 
-| Nella lista | |
+| In the list | |
 |---|---|
-| ↓ / ↑ oppure J / K | Messaggio successivo / precedente |
-| ↩ oppure → | Apri il messaggio evidenziato |
-| / oppure ⌘F | Cerca |
-| Esc | Cancella la ricerca |
-| ⌘R | Aggiorna |
-| U | Letto / non letto |
-| E | Archivia |
-| ⌫ | Sposta nel Cestino |
+| ↓ / ↑ or J / K | Next / previous message |
+| ↩ or → | Open the highlighted message |
+| / or ⌘F | Search |
+| Esc | Clear the search |
+| ⌘R | Refresh |
+| U | Read / unread |
+| E | Archive |
+| ⌫ | Move to Trash |
 
-| Nel messaggio | |
+| In a message | |
 |---|---|
-| Esc oppure ← | Torna alla lista |
-| ↓ / ↑ oppure J / K | Messaggio successivo / precedente |
-| R (o ⌘R) | Rispondi, dentro MailBar |
-| A (o ⇧⌘R) | Rispondi a tutti, dentro MailBar |
-| ⌘↩ | Invia la risposta |
-| Esc (mentre scrivi) | Metti via la risposta: resta come bozza |
-| Esc (con una domanda aperta) | Chiude la domanda senza fare nulla: conferma d'invio, link sospetto |
-| ⌘+ / ⌘− / ⌘0 | Ingrandisci / riduci / dimensioni reali |
-| ⌘Z | Annulla l'invio in attesa, l'archiviazione o l'eliminazione appena fatta |
-| F (o ⇧⌘F) | Inoltra |
-| U (o ⇧⌘U) | Letto / non letto |
-| ⇧⌘L | Contrassegna |
-| E (o ⌃⌘A) | Archivia |
-| ⌫ | Sposta nel Cestino |
+| Esc or ← | Back to the list |
+| ↓ / ↑ or J / K | Next / previous message |
+| R (or ⌘R) | Reply, inside MailBar |
+| A (or ⇧⌘R) | Reply All, inside MailBar |
+| ⌘↩ | Send the reply |
+| Esc (while writing) | Put the reply away: it stays as a draft |
+| Esc (with a question open) | Closes the question without doing anything: send confirmation, suspicious link |
+| ⌘+ / ⌘− / ⌘0 | Zoom in / zoom out / actual size |
+| ⌘Z | Undo the pending send, or the archive or delete you just did |
+| F (or ⇧⌘F) | Forward |
+| U (or ⇧⌘U) | Read / unread |
+| ⇧⌘L | Flag |
+| E (or ⌃⌘A) | Archive |
+| ⌫ | Move to Trash |
+
+## Languages
+
+MailBar is available in **English** and **Italian**, and follows the language you chose in
+macOS. **More languages are coming in future updates.** If you'd like MailBar in your
+language, open an issue to ask for it, or contribute a translation (see *Adding a language*
+under *For developers*).
 
 ## Privacy
 
-MailBar non ha server né account e non raccoglie statistiche. L'unica connessione a internet
-che può fare è il controllo degli aggiornamenti, solo quando premi **Cerca aggiornamenti** e
-solo se hai configurato un indirizzo (vedi sotto).
+MailBar has no servers and no accounts, and collects no statistics. The only internet
+connection it can make is the update check, only when you press **Check for Updates** and only
+if an update address has been configured (see *Updates*).
 
-Sul Mac salva, in `~/Library/Application Support/<identificatore dell'app>/`:
+On your Mac it saves, in `~/Library/Application Support/<app identifier>/`:
 
-- `messages.json`: mittente, oggetto e stato dei messaggi recenti, per aprire subito la lista;
-- `previews.json`: l'anteprima di quei messaggi;
-- `drafts.json`: le risposte iniziate e non ancora inviate (ed eventuali
-  `drafts-unreadable-….json`: copie di un file di bozze che MailBar non è riuscito a leggere,
-  tenute da parte per non perdere nulla; le Impostazioni lo segnalano);
-- `.first-launch`: la data di inizio della prova.
+- `messages.json`: sender, subject and state of recent messages, so the list opens instantly;
+- `previews.json`: the previews of those messages;
+- `drafts.json`: replies you started and haven't sent yet (and possibly
+  `drafts-unreadable-….json`: copies of a drafts file MailBar couldn't read, kept aside so
+  nothing is lost; Settings tells you about them).
 
-In `~/Library/Caches/<identificatore dell'app>/MessageView` stanno le regole di blocco della
-vista dei messaggi formattati, già pronte per l'uso: non contengono nulla della posta.
+`~/Library/Caches/<app identifier>/MessageView` holds the compiled blocking rules of the
+formatted-message view: they contain nothing from your mail.
 
-I file con la posta sono leggibili solo dall'utente. Messaggi e anteprime si cancellano da
-*Impostazioni › Informazioni › Cancella i messaggi e le anteprime salvati*, le bozze (copie
-illeggibili comprese) da *Elimina le bozze…* lì accanto. Le preferenze, i VIP e i promemoria
-stanno nelle preferenze dell'app.
+Files containing mail are readable only by your user. Messages and previews are erased from
+*Settings › About › Clear Stored Messages and Previews*, drafts (unreadable copies included)
+from *Delete Drafts…* next to it. Preferences, VIPs and reminders live in the app's
+preferences.
 
-**Messaggi formattati.** Il contenuto di un messaggio HTML è scritto da sconosciuti, quindi
-MailBar lo mostra in una vista isolata: nessuno script del messaggio viene eseguito, nessun
-collegamento a internet parte senza il tuo consenso, i link si aprono nel browser solo quando
-li clicchi. Con le immagini remote attive vengono scaricate solo immagini, solo via https,
-senza cookie e senza dire da quale messaggio. Prima di mostrare il primo messaggio la vista
-controlla su sé stessa che queste protezioni siano davvero attive: se non lo sono non mostra
-nulla, e il messaggio si legge come testo semplice. I messaggi che Mail considera
-indesiderati sono sempre mostrati come testo semplice.
+**Formatted messages.** The content of an HTML message is written by strangers, so MailBar
+shows it in an isolated view: no script from the message runs, no internet connection starts
+without your consent, links open in the browser only when you click them. With remote images
+on, only images are downloaded, only over https, without cookies and without saying which
+message they're for. Before showing the first message the view checks on itself that these
+protections are really active: if they aren't, it shows nothing and the message is read as
+plain text. Messages Mail considers junk are always shown as plain text.
 
-**Link e citazioni.** Passando il puntatore su un link, MailBar mostra dove porta davvero.
-Se il testo di un link nomina un sito e il link ne apre un altro (anche quando l'indirizzo
-sta in mezzo ad altre parole, nel testo che prende il posto di un'immagine non caricata, in
-parole che il foglio di stile del messaggio disegna come virgolette, contatori o punti di un
-elenco, è spezzato da spazi o disegnato lettera per lettera, compare sullo schermo in un
-ordine diverso da quello in cui è scritto o usa punti e lettere che somigliano ad altri),
-prima di aprirlo MailBar te lo dice e chiede conferma; lo stesso fa quando non riesce a
-leggere che cosa mostra il link, per esempio se la scrittura è rovesciata a forza. Un link
-che non mostra parole sue (un campione di colore, un banner) si legge dalle parole che un
-lettore vede disegnate sopra di esso, se ce ne sono: testo, segni di un elenco, campi di un
-modulo, il testo che prende il posto di un'immagine, ombre proiettate, riflessi. Le parole attaccate a un
-indirizzo senza spazio, come si scrive in cinese, giapponese, coreano e thai, e le particelle
-ebraiche col trattino («ב-») non sono prese per parte del sito. Un nome di file
-(IMG_1234.HEIC, budget.numbers) non conta come sito. Il controllo non può leggere un indirizzo
-mostrato come immagine, né parole che un'altra parte del messaggio disegna sopra un link che
-ha già parole sue, o accanto a esso.
-Quando rispondi a un messaggio formattato, la citazione contiene ciò che si leggeva sullo
-schermo: il testo nascosto nei modi più comuni (dimensione zero o quasi, colore uguale allo
-sfondo anche attraverso un filtro o una sfumatura, trasparente anche se la sua ombra cade
-lontano, ritagliato, mascherato, oltre il bordo del riquadro che lo contiene, spostato fuori
-pagina) viene lasciato fuori. Non esiste un modo per riconoscerli tutti (un riquadro dipinto
-sopra le parole, per esempio, non viene visto): prima di inviare puoi leggere la citazione con
-**Mostra**, accanto a «Includi il messaggio originale».
+**Links and quotes.** When you hover over a link, MailBar shows where it really goes. If a
+link's text names one site and the link opens another (even when the address sits among other
+words, in the text that stands in for an image that wasn't loaded, in words the message's
+style sheet draws as quotation marks, counters or list bullets, when it's broken up by spaces
+or drawn letter by letter, appears on screen in a different order from the one it's written
+in, or uses dots and letters that look like others), MailBar tells you before opening it and
+asks for confirmation; it does the same when it can't read what the link shows, for example
+when the writing direction is forcibly reversed. A link that shows no words of its own (a
+colour swatch, a banner) is read from the words a reader sees drawn over it, if any: text,
+list markers, form fields, the text standing in for an image, drop shadows, reflections. Words
+attached to an address without a space, as written in Chinese, Japanese, Korean and Thai, and
+Hebrew prefixes with a hyphen («ב-») are not taken as part of the site. A file name
+(IMG_1234.HEIC, budget.numbers) does not count as a site. The check can't read an address shown
+as an image, nor words that another part of the message draws over a link that already has
+words of its own, or next to it.
+When you reply to a formatted message, the quote contains what you could read on screen: text
+hidden in the most common ways (zero or near-zero size, the same colour as the background even
+through a filter or a gradient, transparent even if its shadow falls far away, clipped,
+masked, beyond the edge of the box that holds it, moved off the page) is left out. There is no
+way to recognise them all (a box painted over the words, for example, is not detected): before
+sending you can read the quote with **Show**, next to «Include the original message».
 
-**Mittenti di fiducia.** Il caricamento automatico delle immagini per un mittente di fiducia
-vale solo se il tuo fornitore di posta conferma che il messaggio viene davvero da quel
-mittente. MailBar non crede a ciò che il messaggio dice di sé: legge soltanto il verdetto che
-il fornitore scrive in cima al messaggio quando lo riceve (DMARC; dove il fornitore riporta
-solo le firme, una firma DKIM valida del dominio del mittente), e gli crede solo se sta dove
-sta di solito per quell'account (lo impara dai messaggi che apri: ne servono almeno otto).
-Sulla posta vera è stato provato con iCloud, che scrive il verdetto su più righe, e con un
-fornitore che riporta solo le firme; con gli altri (Gmail, Outlook, Yahoo…) il meccanismo è
-lo stesso, ma va provato sui tuoi account (vedi *Prima di distribuire le build*). Quando la conferma
-manca, le immagini si caricano con un clic. È un aiuto, non una garanzia: un fornitore che su
-certi messaggi non scrive alcun verdetto, e non toglie quello scritto dal mittente, non si
-può distinguere dal mittente.
+**Trusted senders.** Automatic image loading for a trusted sender applies only if your mail
+provider confirms that the message really comes from that sender. MailBar doesn't believe what
+the message says about itself: it only reads the verdict your provider writes at the top of
+the message when it receives it (DMARC; where the provider only reports signatures, a valid
+DKIM signature from the sender's domain), and trusts it only if it sits where it usually does
+for that account (it learns this from the messages you open: it needs at least eight). On real
+mail this has been tested with iCloud, which writes the verdict over several lines, and with a
+provider that reports only signatures; with others (Gmail, Outlook, Yahoo…) the mechanism is
+the same, but it should be tested on your accounts (see *Before distributing builds*). When
+the confirmation is missing, images load with one click. It's a help, not a guarantee: a
+provider that writes no verdict at all on some messages, and doesn't remove one written by the
+sender, can't be told apart from the sender.
 
-**Risposte.** Il testo di una risposta passa a Mail attraverso una cartella temporanea privata
-che viene cancellata subito dopo. Nei log finiscono solo conteggi e tempi. La notifica che
-avvisa di una risposta non partita non nomina nessuno e non riporta il testo.
+**Replies.** The text of a reply reaches Mail through a private temporary folder that is
+deleted right after. Only counts and timings go into the logs. The notification about a reply
+that didn't go out names nobody and doesn't include the text.
 
-## Limiti da conoscere
+## Known limits
 
-- Mostra la **casella di entrata** e i messaggi **recenti**; per le altre caselle e per la
-  posta vecchia c'è Mail.
-- Gli **allegati** sono elencati e si aprono da Mail. I messaggi **crittografati** sono
-  mostrati come testo, quelli molto grandi (oltre 4 MB) anche (e nelle risposte non vengono
-  citati).
-- **Mail deve essere aperto.** Chiuso Mail, MailBar lo dice e propone di aprirlo.
-- Le risposte scritte in MailBar sono in testo semplice (vedi *Rispondere da MailBar*);
-  inoltri e nuovi messaggi si scrivono nella finestra di Mail.
-- MailBar non verifica le firme digitali (S/MIME, PGP): le segnala e rimanda a Mail.
-- Con caselle molto grandi (decine di migliaia di messaggi) il controllo della posta nuova può
-  richiedere qualche secondo, e le anteprime compaiono un po' alla volta.
-- Archivia funziona se l'account ha una casella Archivio riconoscibile (Archive, Archivio,
-  «Tutti i messaggi» di Gmail…); altrimenti MailBar lo segnala.
+- It shows the **inbox** and **recent** messages; for other mailboxes and older mail there's
+  Mail.
+- **Attachments** are listed and opened from Mail. **Encrypted** messages are shown as text, as
+  are very large ones (over 4 MB), which are also not quoted in replies.
+- **Mail has to be running.** If Mail is closed, MailBar says so and offers to open it.
+- Replies written in MailBar are plain text (see *Replying from MailBar*); forwards and new
+  messages are written in Mail's window.
+- MailBar doesn't verify digital signatures (S/MIME, PGP): it points them out and refers you to
+  Mail.
+- With very large mailboxes (tens of thousands of messages) checking for new mail can take a
+  few seconds, and previews appear a few at a time.
+- Archive works if the account has a recognisable Archive mailbox (Archive, Archivio, Gmail's
+  «All Mail»…); otherwise MailBar tells you.
 
 ---
 
-## Per chi sviluppa
+## For developers
 
-Servono Xcode (o i Command Line Tools) e nient'altro: nessuna dipendenza esterna.
+You need Xcode (or the Command Line Tools) and nothing else: no external dependencies.
 
 ```bash
 ./build.sh
 ```
 
-Compila `MailBar.app` per questo Mac. Con `UNIVERSAL=1 ./build.sh` la compila per Apple
-silicon e Intel insieme.
+Builds `MailBar.app` for this Mac. `UNIVERSAL=1 ./build.sh` builds it for Apple silicon and
+Intel together.
 
 ```bash
 ./test.sh
 ```
 
-Esegue i test automatici: lettura dei dati di Mail, lettura dei messaggi (MIME), vista HTML e
-le sue protezioni, risposte e bozze, gesti, codici di verifica, promemoria, traduzioni
-complete, regole degli script. Usano solo posta finta e non parlano mai con Mail:
-nei test il collegamento con Mail è sigillato.
+Runs the automated tests: reading Mail's data, parsing messages (MIME), the HTML view and its
+protections, replies and drafts, gestures, verification codes, reminders, complete
+translations, script rules. They use only fake mail and never talk to Mail: in tests the
+connection to Mail is sealed.
 
 ```bash
 Tools/ui-test.sh
 ```
 
-Prova l'interfaccia vera: l'app si apre con posta finta, fa clic, preme tasti, scrive e
-«invia» una risposta (che non va da nessuna parte), apre un messaggio formattato nella vista
-vera, tira la lista (anche cambiando idea a metà), scorre una riga e torna alla lista da un
-messaggio con gesti del trackpad simulati, e riferisce quasi cinquanta controlli. Per circa
-mezzo minuto compaiono una seconda icona di MailBar e le sue finestre. Il resoconto e
-un'immagine di ogni schermata restano in `.build/ui-test/`. Va lanciato con lo schermo acceso
-e senza usare il Mac mentre gira: a schermo bloccato macOS non completa animazioni e
-scorrimenti e non consegna le scorciatoie dei pulsanti, e i controlli che li aspettano
-vengono saltati (e segnalati); se nel frattempo un'altra app prende la tastiera o un clic
-chiude il pannello, falliscono i controlli dei tasti e dei gesti. Finché il test gira il Mac
-non spegne lo schermo; se lo schermo viene bloccato a metà, o se qualcuno usa il Mac, il
-resoconto lo dice.
+Exercises the real interface: the app opens with fake mail, clicks, presses keys, writes and
+«sends» a reply (which goes nowhere), opens a formatted message in the real view, pulls the
+list (also changing its mind halfway), swipes a row and goes back to the list from a message
+with simulated trackpad gestures, and reports almost fifty checks. For about half a minute a
+second MailBar icon and its windows appear. The report and a picture of every screen stay in
+`.build/ui-test/`. Run it with the screen on and without using the Mac while it runs: with the
+screen locked macOS doesn't complete animations and scrolling and doesn't deliver button
+shortcuts, and the checks that wait for them are skipped (and reported); if meanwhile another
+app takes the keyboard or a click closes the panel, the key and gesture checks fail. While the
+test runs the Mac keeps the screen on; if the screen gets locked halfway, or someone uses the
+Mac, the report says so.
 
 ```bash
 Tools/read-check.sh run --messages 40
 ```
 
-Controllo **in sola lettura** sulla posta vera: chiede a Mail gli ultimi messaggi di ogni
-account, li legge con lo stesso codice dell'app e stampa **soltanto numeri**: quanti ne ha
-letti, quanti hanno HTML, immagini o allegati, quanto tempo ci vuole, a quanti mittenti il
-fornitore dà conferma. Non stampa mai mittenti, oggetti o testo, e non invia, sposta, segna o
-apre nulla. Non fa parte dell'app.
+A **read-only** check on real mail: it asks Mail for the latest messages of every account,
+reads them with the same code as the app and prints **only numbers**: how many it read, how
+many have HTML, images or attachments, how long it takes, how many senders the provider
+confirms. It never prints senders, subjects or text, and never sends, moves, marks or opens
+anything. It is not part of the app.
 
 ```bash
 Tools/live-reply-test.sh accounts
 ```
 
-Prova **dal vivo** dell'invio, su posta vera: non fa parte dell'app e non parte mai da sola.
-`accounts` si limita a elencare gli account di Mail (solo numeri). Con
-`run --account N --yes-send-two-emails-to-myself` manda un messaggio di prova dall'account
-scelto a sé stesso, gli risponde passando per lo stesso percorso di invio di MailBar e
-riferisce com'è arrivata la risposta (destinatari, oggetto, citazione, accenti: la struttura,
-non il contenuto). **Invia due email vere**, quindi va lanciato solo quando lo decidi tu.
-Con `--marker mbtest-…` (il marcatore è nel resoconto) risponde al messaggio di prova di una
-prova precedente e manda soltanto la risposta.
+A **live** test of sending, on real mail: not part of the app and never runs by itself.
+`accounts` only lists Mail's accounts (numbers only). With
+`run --account N --yes-send-two-emails-to-myself` it sends a test message from the chosen
+account to itself, replies to it through MailBar's own sending path and reports how the reply
+arrived (recipients, subject, quote, accents: the structure, not the content). **It sends two
+real emails**, so run it only when you decide to. With `--marker mbtest-…` (the marker is in
+the report) it replies to the test message of an earlier run and sends only the reply.
 
 ```bash
 open -n MailBar.app --args -MailBarDemo list
 ```
 
-Modalità dimostrativa: tutta l'app con posta finta, utile per schermate e video senza mostrare
-la tua posta. Al posto di `list`: `detail`, `search`, `snoozed`, `empty`, `permission`,
+Demo mode: the whole app with fake mail, handy for screenshots and videos without showing
+your mail. Instead of `list`: `detail`, `search`, `snoozed`, `empty`, `permission`,
 `notrunning`, `onboarding`, `html`, `compose`, `confirm`, `sending`, `notsent`, `drafts`,
 `undo`, `pull`, `swipe`, `settings-general`, `settings-messages`, `settings-notifications`,
 `settings-people`, `settings-about`.
 
-### Com'è fatto il progetto
+### Project layout
 
-| Cartella | Contenuto |
+| Folder | Contents |
 |---|---|
-| `Sources/App` | Avvio, icona nella barra dei menu, modello dell'app, risposte e annullamento, gesti, notifiche, scorciatoia, dati dimostrativi, auto-test |
-| `Sources/Core` | Dialogo con Mail, lettura dei messaggi (MIME, HTML), archivio dei messaggi, bozze, anteprime, promemoria, VIP, preferenze, controllo degli aggiornamenti |
-| `Sources/UI` | Le schermate (SwiftUI) |
-| `Scripts` | Gli script AppleScript con cui MailBar parla con Mail |
-| `Resources` | Icona e traduzioni (`it.lproj/Localizable.strings`) |
-| `Tests` | I test automatici |
-| `Tools` | Generatore dell'icona, test dell'interfaccia, controllo in sola lettura sulla posta vera, prova dal vivo dell'invio |
-| `Screenshots` | Le schermate dell'app in italiano, con posta finta |
-| `Config/product.conf` | Versione, identificatore, link, firma: tutto ciò che cambia quando pubblichi una versione |
+| `Sources/App` | Launch, menu bar icon, app model, replies and undo, gestures, notifications, shortcut, demo data, self-test |
+| `Sources/Core` | Talking to Mail, parsing messages (MIME, HTML), message store, drafts, previews, reminders, VIPs, preferences, update check |
+| `Sources/UI` | The screens (SwiftUI) |
+| `Scripts` | The AppleScript files MailBar uses to talk to Mail |
+| `Resources` | Icon and translations (`en.lproj`, `it.lproj`) |
+| `Tests` | The automated tests |
+| `Tools` | Icon generator, interface test, read-only check on real mail, live send test |
+| `Screenshots` | Screenshots of the app in English, with fake mail |
+| `Config/product.conf` | Version, identifier, links, signing: everything that changes when you release a version |
 
-Cinque regole che il codice rispetta e che conviene non rompere (i test le controllano):
+Five rules the code follows and that are worth not breaking (the tests check them):
 
-1. Gli script restano **file di testo** eseguiti da `osascript`. Quelli compilati (`.scpt`)
-   vengono riscritti dal sistema a ogni esecuzione e rompono la firma dell'app.
-2. A Mail non si chiedono mai messaggi «per posizione» né con filtri `whose`: su caselle
-   grandi bloccano Mail per minuti. Si chiedono per identificativo.
-3. Lo script che invia (`Scripts/reply.applescript`) segue un ordine preciso, spiegato nel
-   suo commento iniziale: annota ogni passo in un registro prima di farlo, controlla
-   destinatari e mittente dentro Mail prima di inviare, e considera inviata una risposta solo
-   quando Mail la toglie da quelle in uscita o segna come «risposto» il messaggio originale.
-   Non chiude, non elimina e non nasconde mai nulla in Mail.
-4. Test, auto-test e modalità dimostrativa non toccano né Mail (il collegamento è sigillato)
-   né le impostazioni vere: le tengono in memoria (`MemoryDefaults`), così non lasciano file
-   nella cartella Preferenze di chi li esegue.
-5. Negli script nessuna variabile si chiama come una parola di AppleScript o di Mail
-   (`kind`, `junk`, `source`, `sender`…): uno script così si compila senza errori e fallisce
-   solo quando gira davvero.
+1. Scripts stay **text files** run by `osascript`. Compiled ones (`.scpt`) are rewritten by
+   the system on every run and break the app's signature.
+2. Mail is never asked for messages «by position» or with `whose` filters: on large mailboxes
+   they freeze Mail for minutes. Messages are requested by identifier.
+3. The sending script (`Scripts/reply.applescript`) follows a precise order, explained in its
+   opening comment: it records every step in a log before doing it, checks recipients and
+   sender inside Mail before sending, and considers a reply sent only when Mail removes it
+   from the outgoing messages or marks the original message as «replied».
+   It never closes, deletes or hides anything in Mail.
+4. Tests, self-test and demo mode touch neither Mail (the connection is sealed) nor the real
+   settings: they keep them in memory (`MemoryDefaults`), so they leave no files in the
+   Preferences folder of whoever runs them.
+5. In scripts no variable is named after an AppleScript or Mail term (`kind`, `junk`,
+   `source`, `sender`…): such a script compiles without errors and fails only when it really
+   runs.
 
-Per aggiungere una lingua: copia `Resources/it.lproj` (per esempio in `de.lproj`), traduci la
-parte destra di ogni riga e aggiungi la lingua a `CFBundleLocalizations` in `Info.plist`.
+**Adding a language:** copy `Resources/it.lproj` (for example to `de.lproj`), translate the
+right-hand side of every line and add the language to `CFBundleLocalizations` in
+`Info.plist`. `./test.sh` checks that no string is missing.
 
-Per vedere cosa sta facendo l'app (nei log finiscono solo conteggi e tempi, mai mittenti,
-oggetti o testo dei messaggi):
+To see what the app is doing (only counts and timings go into the logs, never senders,
+subjects or message text):
 
 ```bash
 log show --last 10m --predicate 'subsystem == "local.mailbar.app"' --style compact
@@ -388,116 +392,94 @@ log show --last 10m --predicate 'subsystem == "local.mailbar.app"' --style compa
 
 ---
 
-## Pubblicarla su GitHub
+## Releasing a new version
 
-Il progetto è pronto per un repository: `.gitignore` esclude ciò che si rigenera (`.build/`,
-`dist/`, `MailBar.app`) e nel progetto non ci sono chiavi né password da proteggere.
-
-1. **Crea il repository** su <https://github.com/new>: un nome (per esempio `MailBar`),
-   pubblico o privato, **senza** file iniziali (niente README, `.gitignore` o licenza: ci
-   sono già, o si aggiungono dopo).
-2. **Carica il progetto.** Nel Terminale, dalla cartella del progetto (`TUONOME` è il tuo
-   nome utente su GitHub):
+1. Raise `VERSION` and `BUILD` in `Config/product.conf` and add the changes to
+   `CHANGELOG.md`.
+2. `./package.sh` creates `dist/MailBar-<version>.dmg` and `dist/MailBar-<version>.zip`
+   (and `dist/update.json`, if an update address is configured).
+3. Create a release on GitHub with those files, for example:
 
    ```bash
-   git init -b main
-   git add .
-   git commit -m "MailBar 1.3.0"
-   git remote add origin https://github.com/TUONOME/MailBar.git
-   git push -u origin main
+   gh release create v1.3.1 dist/MailBar-1.3.1.dmg dist/MailBar-1.3.1.zip --title "MailBar 1.3.1" --notes-file notes.md
    ```
 
-   Al primo `git push` serve l'accesso a GitHub: il modo più semplice è lo strumento `gh`
-   (`brew install gh`, poi `gh auth login` una volta sola). I commit portano il nome e l'email
-   impostati in git: se non vuoi rendere pubblica la tua email, prima del commit usa
-   l'indirizzo privato che GitHub ti dà in *Settings › Emails*
-   (`git config user.email "…@users.noreply.github.com"`).
-3. **Pubblica la versione da scaricare.** `./package.sh` crea `dist/MailBar-1.3.0.dmg` e
-   `dist/MailBar-1.3.0.zip`. Sul repository: *Releases › Draft a new release*, tag `v1.3.0`,
-   le novità da `CHANGELOG.md`, e allega i due file.
-4. **Scegli una licenza per il codice.** Senza un file `LICENSE` il codice si può leggere ma
-   non riusare. Se vuoi che altri possano usarlo e modificarlo: sul repository *Add file ›
-   Create new file*, nome `LICENSE`, poi *Choose a license template* (MIT è la più semplice).
+### Before distributing builds
 
-Ogni nuova versione: alza `VERSION` e `BUILD` in `Config/product.conf`, aggiorna
-`CHANGELOG.md`, lancia `./package.sh` e crea una nuova release con i file di `dist/`.
-
-### Prima di distribuire le build
-
-1. **Prova lettura e invio sui tuoi account.** La lettura si controlla senza rischi con
-   `Tools/read-check.sh` (vedi *Per chi sviluppa*), che legge soltanto e riferisce numeri:
-   lancialo su ogni tipo di account che vuoi dichiarare supportato (iCloud, Gmail,
-   Exchange…) e guarda che tutti i messaggi vengano letti e quanti mittenti il fornitore
-   conferma. Per l'invio, `Tools/live-reply-test.sh` manda due email di prova a te stesso e
-   riferisce com'è arrivata la risposta. Il 18 dicembre 2026 è passato su un account vero:
-   risposta partita dal percorso di MailBar, confermata in circa 2 secondi, arrivata con
-   mittente, destinatario, «Re:», filo e accenti giusti, e con il testo segnato come
-   citazione da Mail (vedi *Rispondere da MailBar*). Gli altri tipi di account restano da
-   provare.
-2. **Scegli l'identificatore** in `Config/product.conf` (`BUNDLE_ID`), con un nome tuo, per
-   esempio `io.github.tuonome.mailbar`. Fallo una volta sola e prima di distribuire: macOS
-   lega a quel nome il permesso su Mail e le impostazioni.
-3. **Firma e notarizzazione (facoltative).** Senza, chi scarica il DMG deve sbloccarlo una
-   volta (vedi *Per iniziare*) e macOS chiede di nuovo il permesso su Mail a ogni versione.
-   Per evitarlo serve l'Apple Developer Program (a pagamento, annuale) con un certificato
-   *Developer ID Application*: mettine il nome in `SIGN_IDENTITY`, crea una volta il profilo
-   per la notarizzazione e mettilo in `NOTARY_PROFILE`:
+1. **Test reading and sending on your accounts.** Reading can be checked safely with
+   `Tools/read-check.sh` (see *For developers*), which only reads and reports numbers: run it
+   on every kind of account you want to call supported (iCloud, Gmail, Exchange…) and check
+   that all messages are read and how many senders the provider confirms. For sending,
+   `Tools/live-reply-test.sh` sends two test emails to yourself and reports how the reply
+   arrived. On 18 December 2026 it passed on a real account: reply sent through MailBar's
+   path, confirmed in about 2 seconds, arrived with the right sender, recipient, «Re:»,
+   thread and accents, and with the text marked as a quotation by Mail (see *Replying from
+   MailBar*). Other kinds of account are still to be tested.
+2. **Choose the identifier** in `Config/product.conf` (`BUNDLE_ID`), with a name of your own,
+   for example `io.github.yourname.mailbar`. Do it once and before distributing: macOS ties
+   the Mail permission and the settings to that name.
+3. **Signing and notarization (optional).** Without them, whoever downloads the DMG has to
+   unblock it once (see *Getting started*) and macOS asks for the Mail permission again with
+   every version. To avoid that you need the Apple Developer Program (paid, yearly) with a
+   *Developer ID Application* certificate: put its name in `SIGN_IDENTITY`, create the
+   notarization profile once and put it in `NOTARY_PROFILE`:
 
    ```bash
-   xcrun notarytool store-credentials mailbar-notary --apple-id TUO_APPLE_ID --team-id TUO_TEAM_ID
+   xcrun notarytool store-credentials mailbar-notary --apple-id YOUR_APPLE_ID --team-id YOUR_TEAM_ID
    ```
 
-   Da quel momento `./package.sh` produce un DMG firmato e notarizzato, che si apre su
-   qualsiasi Mac senza avvisi.
-4. **Sito e assistenza.** In `WEBSITE_URL` metti l'indirizzo del repository e, se vuoi, in
-   `SUPPORT_EMAIL` un indirizzo per l'assistenza: nell'app compaiono i pulsanti «Sito web» e
-   «Contatta l'assistenza». Lasciati vuoti, restano nascosti.
-5. **Il nome.** Esiste già, o è esistita, un'altra app per Mac chiamata «MailBar», con la
-   stessa idea (le notizie pubbliche che si trovano sono del 2014–2015). Per un progetto
-   gratuito conta meno; se vuoi un nome tuo, basta sostituire «MailBar» nei testi, in
-   `Info.plist`, negli script di build e nelle traduzioni.
+   From then on `./package.sh` produces a signed and notarized DMG that opens on any Mac
+   without warnings.
+4. **Website and support.** Put the repository address in `WEBSITE_URL` and, if you like, a
+   support address in `SUPPORT_EMAIL`: the app shows «Website» and «Contact Support» buttons.
+   Left empty, they stay hidden.
+5. **The name.** Another Mac app called «MailBar», with the same idea, exists or has existed
+   (the public news about it dates from 2014–2015). For a free project it matters less; if you
+   want a name of your own, replace «MailBar» in the texts, in `Info.plist`, in the build
+   scripts and in the translations.
 
-**Mac App Store.** Non è la strada più semplice per questa app: lo Store impone la sandbox,
-e dentro la sandbox leggere i messaggi di Mail richiede un'eccezione che Apple concede di
-rado, oltre a riscrivere il modo in cui MailBar parla con Mail. Il progetto è pensato per la
-distribuzione diretta, con un DMG.
+**Mac App Store.** It isn't the easiest route for this app: the Store requires the sandbox,
+and inside the sandbox reading Mail's messages needs an exception Apple rarely grants, besides
+rewriting the way MailBar talks to Mail. The project is designed for direct distribution, with
+a DMG.
 
-### Aggiornamenti
+### Updates
 
-MailBar non si aggiorna da sola: avvisa che c'è una versione nuova e porta al download. Con
-le release di GitHub:
+MailBar doesn't update itself: it tells you a new version exists and takes you to the
+download. With GitHub releases:
 
-1. In `Config/product.conf`, con il tuo nome utente al posto di `TUONOME`:
+1. In `Config/product.conf`:
 
    ```bash
-   UPDATE_FEED_URL="https://github.com/TUONOME/MailBar/releases/latest/download/update.json"
-   DOWNLOAD_URL="https://github.com/TUONOME/MailBar/releases/latest"
+   UPDATE_FEED_URL="https://github.com/daniel63194/MailBar/releases/latest/download/update.json"
+   DOWNLOAD_URL="https://github.com/daniel63194/MailBar/releases/latest"
    ```
 
-2. `./package.sh` scrive anche `dist/update.json`: allegalo a ogni release, insieme al DMG.
+2. `./package.sh` then also writes `dist/update.json`: attach it to every release, together
+   with the DMG.
 
-L'indirizzo `releases/latest/download/…` porta sempre al file dell'ultima release: le copie
-compilate con quell'indirizzo trovano da sole la versione nuova, in *Impostazioni ›
-Informazioni › Cerca aggiornamenti*. Le copie compilate prima non lo conoscono.
+The `releases/latest/download/…` address always leads to the file of the latest release:
+copies built with that address find new versions by themselves, in *Settings › About › Check
+for Updates*. Copies built earlier don't know it.
 
 ---
 
-## Se qualcosa non va
+## Troubleshooting
 
-- **«Serve il tuo permesso».** *Impostazioni di Sistema › Privacy e sicurezza › Automazione*,
-  attiva Mail sotto MailBar. Per far ripetere la domanda da capo:
+- **«MailBar needs your permission to read Mail».** *System Settings › Privacy & Security › Automation*,
+  turn on Mail under MailBar. To have the question asked again from scratch:
 
   ```bash
   tccutil reset AppleEvents local.mailbar.app
   ```
 
-- **Il permesso viene richiesto di nuovo dopo ogni build.** Succede con le build non firmate
-  con un Developer ID: per macOS ogni build è un'app diversa. Con la firma vera il permesso
-  resta.
-- **La scorciatoia non funziona.** Un'altra app la usa già: MailBar lo segnala in
-  *Impostazioni › Generali*; scegline un'altra.
-- **Le notifiche arrivano doppie.** Le manda anche Mail: disattiva le sue in *Impostazioni di
-  Sistema › Notifiche › Mail*.
-- **Per segnalare un problema:** apri una *issue* sul repository e allega la diagnostica
-  (*Impostazioni › Informazioni › Copia la diagnostica*): versione, stato e tempi dell'ultimo
-  aggiornamento, senza nulla della posta.
+- **The permission is asked again after every build.** This happens with builds not signed
+  with a Developer ID: to macOS every build is a different app. With real signing the
+  permission sticks.
+- **The shortcut doesn't work.** Another app already uses it: MailBar says so in *Settings ›
+  General*; pick a different one.
+- **Notifications arrive twice.** Mail sends them too: turn its own off in *System Settings ›
+  Notifications › Mail*.
+- **To report a problem:** open an [issue](https://github.com/daniel63194/MailBar/issues) and
+  attach the diagnostics (*Settings › About › Copy Diagnostics*): version, state and timings of
+  the last refresh, nothing from your mail.
